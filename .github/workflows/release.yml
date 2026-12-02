@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   verify-tag:
-    if: github.repository == 'ncepuee/obsidian-rich-view'
+    # Restrict publishing to the Figure View repository across repository renames.
+    if: github.repository_id == '1480135008'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +59,6 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" --verify-tag --latest \
-            --title "Rich View v$RELEASE_TAG" \
+            --title "Figure View v$RELEASE_TAG" \
             --notes-file "release-source/docs/releases/$RELEASE_TAG.md" \
             main.js manifest.json styles.css SHA256SUMS.txt

@@ -1,8 +1,8 @@
-# Rich View Wiki / 知识库
+# Figure View Wiki / 知识库
 
-Rich View previews draw.io, Visio, and PowerPoint files in Obsidian. This wiki covers the [public Rich View fork](https://github.com/ncepuee/obsidian-rich-view), including its bilingual interface and Windows native Visio rendering.
+[Figure View](https://github.com/ncepuee/figure-view) is a public fork of Rich View for previewing draw.io, Visio, and PowerPoint files in Obsidian. It adds a bilingual interface and Windows native Visio rendering. The plugin appears as **Rich View** in Obsidian.
 
-The fork and wiki are publicly readable. Use and redistribution of the plugin source follow the [MIT License](https://github.com/ncepuee/obsidian-rich-view/blob/main/LICENSE). Microsoft Visio is licensed separately.
+The fork and wiki are publicly readable. Use and redistribution of the plugin source follow the [MIT License](https://github.com/ncepuee/figure-view/blob/main/LICENSE). Microsoft Visio is licensed separately.
 
 ## Get started / 开始使用
 
@@ -15,6 +15,6 @@ Windows 用户如已安装桌面版 Microsoft Visio，可在 Obsidian 文件列�
 
 ## Project links / 项目链接
 
-- [Release 1.3.0](https://github.com/ncepuee/obsidian-rich-view/releases/tag/1.3.0) · [All releases](https://github.com/ncepuee/obsidian-rich-view/releases) · [Changelog](https://github.com/ncepuee/obsidian-rich-view/blob/main/CHANGELOG.md)
-- [English README](https://github.com/ncepuee/obsidian-rich-view/blob/main/README.md) · [中文 README](https://github.com/ncepuee/obsidian-rich-view/blob/main/README_CN.md)
-- [Issues](https://github.com/ncepuee/obsidian-rich-view/issues) · [Contributing](https://github.com/ncepuee/obsidian-rich-view/blob/main/CONTRIBUTING.md) · [Upstream](https://github.com/SdKay/obsidian-rich-view)
+- [Release 1.3.0](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) · [All releases](https://github.com/ncepuee/figure-view/releases) · [Changelog](https://github.com/ncepuee/figure-view/blob/main/CHANGELOG.md)
+- [English README](https://github.com/ncepuee/figure-view/blob/main/README.md) · [中文 README](https://github.com/ncepuee/figure-view/blob/main/README_CN.md)
+- [Issues](https://github.com/ncepuee/figure-view/issues) · [Contributing](https://github.com/ncepuee/figure-view/blob/main/CONTRIBUTING.md) · [Upstream](https://github.com/SdKay/obsidian-rich-view)

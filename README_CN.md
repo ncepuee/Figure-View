@@ -1,4 +1,4 @@
-<h1 align="center">Rich View</h1>
+<h1 align="center">Figure View</h1>
 
 <p align="center">
   <strong>中文</strong> · <a href="README.md">English</a>
@@ -10,13 +10,13 @@
   <a href="https://openai.com/codex/"><img alt="Codex 代码支持" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
   <a href="https://openai.com/"><img alt="GPT-6 Agent 参与 1.3.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.3.0-412991"></a>
   <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location（创建地点）" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
-  <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
+  <a href="https://github.com/ncepuee/figure-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/figure-view?logo=github"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="持续集成" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/ncepuee/obsidian-rich-view/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/ncepuee/obsidian-rich-view?display_name=tag&amp;logo=github"></a>
-  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view?color=blue"></a>
+  <a href="https://github.com/ncepuee/figure-view/actions/workflows/ci.yml"><img alt="持续集成" src="https://github.com/ncepuee/figure-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ncepuee/figure-view/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/ncepuee/figure-view?display_name=tag&amp;logo=github"></a>
+  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/github/license/ncepuee/figure-view?color=blue"></a>
   <a href="#安装"><img alt="Obsidian 1.8.7 或更高版本" src="https://img.shields.io/badge/Obsidian-1.8.7%2B-7C3AED?logo=obsidian&amp;logoColor=white"></a>
   <a href="#windows-visio-原生预览"><img alt="Windows Visio 原生渲染" src="https://img.shields.io/badge/Native_Visio-Windows-0078D4"></a>
 </p>
@@ -33,7 +33,7 @@
   <a href="#操作方式">操作方式</a> ·
   <a href="#设置项">设置项</a> ·
   <a href="#安装">安装</a> ·
-  <a href="https://github.com/ncepuee/obsidian-rich-view/wiki">Wiki</a> · <a href="CHANGELOG.md">更新日志</a>
+  <a href="https://github.com/ncepuee/figure-view/wiki">Wiki</a> · <a href="CHANGELOG.md">更新日志</a>
 </p>
 
 <table>
@@ -66,7 +66,7 @@
 
 ---
 
-本仓库是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-view) 的公开 fork，采用 [MIT 许可证](LICENSE)。
+Figure View 是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-view) 的公开 fork，采用 [MIT 许可证](LICENSE)。安装后，插件在 Obsidian 中显示为 **Rich View**，笔记继续使用 `rich-view` 代码块。
 
 ## 功能
 
@@ -271,7 +271,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ## 安装
 
-从同一个 [fork 发布版本](https://github.com/ncepuee/obsidian-rich-view/releases/latest)下载 `main.js`、`manifest.json` 和 `styles.css`，按[安装说明](docs/wiki/Installation.md)将三个文件一起放入插件目录。
+从同一个 [fork 发布版本](https://github.com/ncepuee/figure-view/releases/latest)下载 `main.js`、`manifest.json` 和 `styles.css`，按[安装说明](docs/wiki/Installation.md)将三个文件一起放入插件目录。
 
 **社区插件市场** 提供 [Rich View 上游版本](https://community.obsidian.md/plugins/rich-view)。
 
@@ -310,10 +310,10 @@ npm run build   # 类型检查 + 生产构建
 
 ```bash
 # 交互式选择要装给哪些助手
-npx skills add ncepuee/obsidian-rich-view
+npx skills add ncepuee/figure-view
 
 # 或者装到全局（-g），指定一个助手
-npx skills add ncepuee/obsidian-rich-view -g -a claude-code
+npx skills add ncepuee/figure-view -g -a claude-code
 
 # 之后更新到新版本
 npx skills update
@@ -327,7 +327,7 @@ npx skills update
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=ncepuee/obsidian-rich-view&type=Date)](https://star-history.com/#ncepuee/obsidian-rich-view&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=ncepuee/figure-view&type=Date)](https://star-history.com/#ncepuee/figure-view&Date)
 
 ---
 
@@ -339,7 +339,7 @@ npx skills update
 
 ## 反馈
 
-问题和建议：[GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)
+问题和建议：[GitHub Issues](https://github.com/ncepuee/figure-view/issues)
 
 ---
 

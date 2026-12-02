@@ -1,4 +1,4 @@
-<h1 align="center">Rich View</h1>
+<h1 align="center">Figure View</h1>
 
 <p align="center">
   <a href="README_CN.md">中文</a> · <strong>English</strong>
@@ -10,13 +10,13 @@
   <a href="https://openai.com/codex/"><img alt="Codex code support" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
   <a href="https://openai.com/"><img alt="GPT-6 agent used for 1.3.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.3.0-412991"></a>
   <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
-  <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
+  <a href="https://github.com/ncepuee/figure-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/figure-view?logo=github"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/ncepuee/obsidian-rich-view/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ncepuee/obsidian-rich-view?display_name=tag&amp;logo=github"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view?color=blue"></a>
+  <a href="https://github.com/ncepuee/figure-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/figure-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ncepuee/figure-view/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ncepuee/figure-view?display_name=tag&amp;logo=github"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/ncepuee/figure-view?color=blue"></a>
   <a href="#installation"><img alt="Obsidian 1.8.7 or newer" src="https://img.shields.io/badge/Obsidian-1.8.7%2B-7C3AED?logo=obsidian&amp;logoColor=white"></a>
   <a href="#windows-visio-preview-optional"><img alt="Native Visio rendering on Windows" src="https://img.shields.io/badge/Native_Visio-Windows-0078D4"></a>
 </p>
@@ -33,7 +33,7 @@
   <a href="#controls">Controls</a> ·
   <a href="#settings">Settings</a> ·
   <a href="#installation">Install</a> ·
-  <a href="https://github.com/ncepuee/obsidian-rich-view/wiki">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/ncepuee/figure-view/wiki">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <table>
@@ -66,7 +66,7 @@ Show draw.io, Visio and PowerPoint files right inside your notes. Zoom, pan, fli
 
 ---
 
-This public fork of [Rich View](https://github.com/SdKay/obsidian-rich-view) is distributed under the [MIT license](LICENSE).
+Figure View is a public fork of [Rich View](https://github.com/SdKay/obsidian-rich-view), distributed under the [MIT license](LICENSE). The installed plugin appears as **Rich View** in Obsidian and uses the `rich-view` code block.
 
 ## Features
 
@@ -274,7 +274,7 @@ Follows Obsidian's theme. Nothing to set up.
 
 ## Installation
 
-Download `main.js`, `manifest.json`, and `styles.css` from the same [fork release](https://github.com/ncepuee/obsidian-rich-view/releases/latest). Follow the [installation guide](docs/wiki/Installation.md) to install them together.
+Download `main.js`, `manifest.json`, and `styles.css` from the same [fork release](https://github.com/ncepuee/figure-view/releases/latest). Follow the [installation guide](docs/wiki/Installation.md) to install them together.
 
 The Obsidian community catalog offers the [upstream Rich View](https://community.obsidian.md/plugins/rich-view).
 
@@ -313,10 +313,10 @@ A [skill](skills/obsidian-rich-view/SKILL.md) for AI coding agents (Claude Code,
 
 ```bash
 # pick your agents interactively
-npx skills add ncepuee/obsidian-rich-view
+npx skills add ncepuee/figure-view
 
 # or for all your projects (-g), into one agent
-npx skills add ncepuee/obsidian-rich-view -g -a claude-code
+npx skills add ncepuee/figure-view -g -a claude-code
 
 # later, to pick up newer versions
 npx skills update
@@ -330,7 +330,7 @@ Then ask your agent: *"Embed system.drawio in this note, page Overview"*.
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=ncepuee/obsidian-rich-view&type=Date)](https://star-history.com/#ncepuee/obsidian-rich-view&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=ncepuee/figure-view&type=Date)](https://star-history.com/#ncepuee/figure-view&Date)
 
 ---
 
@@ -342,7 +342,7 @@ Then ask your agent: *"Embed system.drawio in this note, page Overview"*.
 
 ## Feedback
 
-Bugs and ideas: [GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)
+Bugs and ideas: [GitHub Issues](https://github.com/ncepuee/figure-view/issues)
 
 ---
 
