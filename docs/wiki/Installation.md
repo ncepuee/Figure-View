@@ -4,7 +4,7 @@
 
 Use Obsidian 1.8.7 or newer. For a published fork build, download `main.js`, `manifest.json`, and `styles.css` from the same [fork release](https://github.com/ncepuee/obsidian-rich-view/releases). The fork uses the existing `rich-view` plugin ID. Back up your installed plugin files before replacing them. Place the three files in the vault's `.obsidian/plugins/rich-view/` directory, or use the equivalent folder if the vault has a custom configuration directory. Reload Obsidian and enable Rich View in **Settings → Community plugins**.
 
-If a release has yet to be published, build the branch that contains the desired fork features with `npm ci` and `npm run build`, then install the generated `main.js` together with that checkout's `manifest.json` and `styles.css`. Build setup follows the [repository README](https://github.com/ncepuee/obsidian-rich-view).
+To install from source, run `npm ci` and `npm run build`, then install the generated `main.js` together with that checkout's `manifest.json` and `styles.css`. Build setup follows the [repository README](https://github.com/ncepuee/obsidian-rich-view).
 
 ## Set the interface language
 

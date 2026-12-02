@@ -1,6 +1,10 @@
 # Native Visio preview on Windows
 
-Native preview uses desktop Microsoft Visio's own rendering and displays its PNG export in the note. This is useful for pages where line styles, node symbols, or text formatting differ in the built-in renderer.
+Native preview displays desktop Microsoft Visio's PNG export in a file tab or a note. This preserves Visio's appearance when line styles, node symbols, or text formatting differ in the built-in renderer.
+
+## Open a Visio file directly
+
+In Obsidian desktop on Windows, click a `.vsdx` in the vault's file explorer. With desktop Visio installed and the `.vsdx` file tab enabled in Rich View, it opens with native preview. Results opened from Rich Search use the built-in renderer for shape highlighting.
 
 ## Enable it for a note block
 

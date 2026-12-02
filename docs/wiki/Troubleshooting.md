@@ -6,7 +6,7 @@ Check that the file is inside the current vault, and use a vault-relative path w
 
 ## The preview shows Visio fallback
 
-Verify that the block includes `render=visio`, the installed files are from the fork, and Obsidian has reloaded the plugin. Native export requires Windows, desktop Obsidian, and a working desktop Microsoft Visio installation. Open the same drawing in Visio to confirm it loads. If the fallback persists, inspect the developer console for the **Rich View native Visio preview unavailable** message.
+Check that the installed files are from the fork and that Obsidian has reloaded the plugin. For a note preview, add `render=visio` to the block. For direct opening, enable the Visio file tab in Rich View and open the `.vsdx` from the file explorer. Native export requires Windows, desktop Obsidian, and a working desktop Microsoft Visio installation. Open the same drawing in Visio to confirm it loads. If the fallback persists, inspect the developer console for the **Rich View native Visio preview unavailable** message.
 
 ## The preview shows an older drawing
 

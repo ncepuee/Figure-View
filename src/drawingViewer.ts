@@ -37,6 +37,8 @@ export class DrawingViewer extends RichViewer {
 	private currentPage = 0;
 	private renderRequest = 0;
 	private visioStatus: 'nativeVisioLoading' | 'nativeVisio' | 'fallbackVisio' | null = null;
+	// The built-in renderer provides the shape geometry used by Rich Search.
+	private useBuiltInVisioForSearch = false;
 	private currentBbox: BoundingBox = { x: 0, y: 0, width: 400, height: 300 };
 	/** The viewport the drawing was last fitted to: what a drag-time preview is measured against. */
 	private committedFit: { size: { width: number; height: number } } | null = null;
@@ -284,7 +286,7 @@ export class DrawingViewer extends RichViewer {
 		if (this.isVisio) {
 			const renderer = this.renderer;
 			let preview: NativeVisioPreview | undefined;
-			if (this.options.nativeVisio && this.visioBytes && renderer instanceof VisioRenderer) {
+			if (this.options.nativeVisio && !this.useBuiltInVisioForSearch && this.visioBytes && renderer instanceof VisioRenderer) {
 				this.visioStatus = 'nativeVisioLoading';
 				this.updateStatus();
 				try {
@@ -441,20 +443,25 @@ export class DrawingViewer extends RichViewer {
 	override showSearchRequest(request: SearchRequest): void {
 		const pageName = pageOfAnchor(request.anchor);
 		const index = pageName === null ? -1 : this.pages.findIndex(p => p.name === pageName);
+		const switchToBuiltIn = this.options.nativeVisio && !this.useBuiltInVisioForSearch
+			&& (index !== -1 || request.query !== undefined);
+		if (switchToBuiltIn) this.useBuiltInVisioForSearch = true;
 		this.searchMarks?.setClickedQuery(request.query);
 		this.pendingReveal = true;
 		if (index !== -1 && index !== this.currentPage) this.switchPage(index);
+		else if (switchToBuiltIn && this.visioStatus !== 'fallbackVisio') void this.renderCurrentPage();
 		else this.afterPageDrawn();
 	}
 
 	/** Runs once the shown page is laid out: redraw the marks, then reveal a pending hit. */
 	private afterPageDrawn(): void {
-		this.markReady();
 		this.searchMarks?.resubscribe();
 		this.searchMarks?.refresh();
-		if (!this.pendingReveal) return;
-		this.pendingReveal = false;
-		this.revealOpened();
+		if (this.pendingReveal) {
+			this.pendingReveal = false;
+			this.revealOpened();
+		}
+		this.markReady();
 	}
 
 	/**

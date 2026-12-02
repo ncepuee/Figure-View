@@ -8,13 +8,14 @@
 
 <p align="center">
   <a href="https://openai.com/codex/"><img alt="Codex code support" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
-  <a href="https://openai.com/"><img alt="GPT-6 agent" src="https://img.shields.io/badge/GPT--6-Agent-412991"></a>
+  <a href="https://openai.com/"><img alt="GPT-6 agent used for 1.3.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.3.0-412991"></a>
   <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
   <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ncepuee/obsidian-rich-view/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ncepuee/obsidian-rich-view?display_name=tag&amp;logo=github"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view?color=blue"></a>
   <a href="#installation"><img alt="Obsidian 1.8.7 or newer" src="https://img.shields.io/badge/Obsidian-1.8.7%2B-7C3AED?logo=obsidian&amp;logoColor=white"></a>
   <a href="#windows-visio-preview-optional"><img alt="Native Visio rendering on Windows" src="https://img.shields.io/badge/Native_Visio-Windows-0078D4"></a>
@@ -165,8 +166,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ### Windows Visio preview (optional)
 
-With desktop Microsoft Visio installed, add `render=visio` to a VSDX embed to
-render its selected page using Visio's own 300 DPI PNG export:
+On Windows with desktop Microsoft Visio installed, Rich View uses Visio's 300 DPI PNG export when you open a `.vsdx` directly. To use the same renderer inside a note, add `render=visio` to the embed:
 
     ```rich-view
     file=diagrams/system.vsdx|page-index=1|height=400|render=visio
@@ -180,6 +180,7 @@ unavailable or the export fails, the viewer falls back to the built-in renderer.
 ## Open a file in its own tab
 
 Click a `.drawio`, `.vsdx` or `.pptx` in the file explorer. It opens in a normal tab with the same zoom, pan and pages as the embedded viewer.
+On Windows, Visio files open with native preview when available. Rich Search opens results with the built-in renderer for shape highlighting.
 
 Don't want it? Turn a format off under **Settings → Rich View → File tabs**, e.g. if another plugin should open `.drawio`. Reload the plugin to apply.
 
@@ -273,7 +274,7 @@ Follows Obsidian's theme. Nothing to set up.
 
 ## Installation
 
-Follow the [build and installation guide](docs/wiki/Installation.md) to install this fork. Keep the built `main.js`, `manifest.json` and `styles.css` together.
+Download `main.js`, `manifest.json`, and `styles.css` from the same [fork release](https://github.com/ncepuee/obsidian-rich-view/releases/latest). Follow the [installation guide](docs/wiki/Installation.md) to install them together.
 
 The Obsidian community catalog offers the [upstream Rich View](https://community.obsidian.md/plugins/rich-view).
 
