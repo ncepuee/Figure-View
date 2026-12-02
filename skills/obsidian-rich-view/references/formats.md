@@ -10,7 +10,8 @@ What differs between the three file types a `rich-view` block can show. The bloc
 | `page-index=` | Position from 1 | Position from 1 | Slide number from 1 |
 | `zoom=` | Percent | Percent | Percent of the whole slide; left out: whole slide fitted |
 | `offset=` | Yes | Yes | **Not used**: the slide scrolls natively once zoomed in |
-| Text selectable (for copying) | Hold **Alt** and drag | Hold **Alt** and drag | Plain drag |
+| `render=visio` | — | Optional on Windows with desktop Visio installed | — |
+| Text selectable (for copying) | Hold **Alt** and drag | Hold **Alt** and drag with the built-in renderer | Plain drag |
 
 `page-index` on a draw.io or Visio file and on a slide deck means the same thing: the position, starting at 1.
 
@@ -25,9 +26,20 @@ What differs between the three file types a `rich-view` block can show. The bloc
 
 ## Visio
 
-Only `.vsdx` (2013 and later). The old binary `.vsd` is not supported.
+Rich View opens `.vsdx` files located inside the vault. Drawings in the legacy `.vsd` format can be resaved as
+`.vsdx` in desktop Visio.
 
-Known gaps, where the viewer approximates or leaves something out:
+### Windows native preview
+
+For a `.vsdx` block containing `render=visio`, installed Microsoft Visio exports the selected page as a local 300 DPI
+PNG. The viewer can fit the PNG, pan, zoom, or change pages. Opening the source launches the default application.
+The PNG contains no selectable shape text or shape-level highlight targets. If desktop Visio is unavailable or the
+export fails, the viewer switches to the built-in renderer. Use the toolbar status to verify which renderer delivered
+the displayed page.
+
+### Built-in preview
+
+The default renderer redraws Visio content in Obsidian. Relevant display differences include:
 
 - Arrowheads are drawn as one generic triangle, sized by line weight, not in Visio's numbered styles.
 - Fill and line patterns map to a handful of generic textures and dashes.

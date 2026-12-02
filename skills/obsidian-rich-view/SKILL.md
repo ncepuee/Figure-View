@@ -4,9 +4,9 @@ description: >
   Create, read and modify `rich-view` fenced code blocks in Obsidian vault notes,
   which embed a draw.io (.drawio), Visio (.vsdx) or PowerPoint (.pptx) file as an
   interactive viewer. Use this skill whenever the user asks to embed, show, preview
-  or insert a diagram, Visio drawing or slide deck in a note, to change which page,
-  zoom, position or height an embedded file opens at, to point a block at another
-  file, or to read or analyse existing rich-view blocks in vault files.
+  or insert a diagram, Visio drawing or slide deck in a note, to use native Visio
+  preview on Windows, or to change an embedded file, page, zoom, position or height.
+  Also use it to inspect existing blocks or locate Rich View's interface language setting.
 ---
 
 # Rich View — Agent Reference
@@ -48,6 +48,7 @@ writing `file=` yourself when the user names the file.
 | `height` | `height=600` | Viewer height in px. Default 400. |
 | `zoom` | `zoom=80` | Starting zoom in percent. Left out: the page is fitted to the viewer. |
 | `offset` | `offset=190,34` | Starting pan position `x,y`. draw.io and Visio. Left out: centred. |
+| `render` | `render=visio` | Use installed desktop Microsoft Visio on Windows to generate a PNG preview of the selected `.vsdx` page. Defaults to the built-in renderer. |
 
 Rules the parser follows (so you can predict what a block does):
 
@@ -55,7 +56,7 @@ Rules the parser follows (so you can predict what a block does):
   names), so `page=` is always an exact name and never read as a number.
 - **Unknown keys are ignored**, not errors. A misspelt key silently does nothing, so check spelling.
 - A segment without `=`, or with an empty value, is skipped.
-- Keys are case-insensitive; values are kept as written.
+- Keys and the value `visio` for `render=` are case-insensitive. Page and file names retain their spelling.
 - Whitespace around keys and values is trimmed.
 
 ## Choosing the `file=` value
@@ -66,6 +67,21 @@ Rules the parser follows (so you can predict what a block does):
   specific file.
 - Check the file exists in the vault before writing the block. A missing file shows a "File not found" card with a
   *Choose another file* button, not the diagram.
+- For an external `.vsdx` file, choose a copy already in the vault or copy the drawing into the vault when requested.
+  The preview reads the file at `file=`, so a vault copy reflects changes only after that copy is updated.
+
+## Native Visio preview
+
+Add `render=visio` to a `.vsdx` block when page fidelity matters. The fork uses the installed Windows desktop Visio
+application to export the selected page at 300 DPI, locally from a read-only temporary copy. Pan, zoom, page selection,
+and opening the source in Visio remain available. If native export is unavailable, the plugin uses the built-in renderer.
+Check the toolbar status to identify the active renderer. See [Visio format limitations](references/formats.md#visio).
+
+## Interface language
+
+Open **Settings → Rich View → Interface language** and choose **Follow Obsidian**, **简体中文**, or **English**.
+The preference applies to the plugin interface for the vault. Its value is a plugin setting and does not belong in a
+`rich-view` code block. Filenames, page names, and diagram text remain as authored.
 
 ## Writing a block
 
@@ -80,8 +96,8 @@ Rules the parser follows (so you can predict what a block does):
 
 Change only the keys the user asked for and keep the rest on the line as they were.
 
-- **Another file:** replace `file=`. Drop `page`, `page-index`, `zoom` and `offset`: they describe the old file's
-  content and are meaningless for a different one. Keep `height`. (This is what the plugin's own *Switch file* does.)
+- **Another file:** replace `file=`. Drop `page`, `page-index`, `zoom` and `offset`, which describe the old file.
+  Keep `height` and keep `render=visio` if the target is also a `.vsdx` file and should use native preview.
 - **Another page:** replace `page=` or `page-index=`. If the page changes, `zoom` and `offset` usually no longer fit
   either: drop them unless the user wants to keep them.
 - **Fit to the viewer:** remove `zoom` and `offset`.

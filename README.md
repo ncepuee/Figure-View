@@ -1,23 +1,13 @@
+<h1 align="center">Rich View</h1>
+<p align="center">Preview Visio, draw.io and PowerPoint in Obsidian, with native Visio rendering on Windows.</p>
+
+<p align="center">
+  <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
+  <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view"></a>
+</p>
+
 <div align="center">
-
-<p>
-  <b>🔍 Zoom &nbsp;·&nbsp; 🖱️ Pan &nbsp;·&nbsp; 📄 Multi-page &nbsp;·&nbsp; 🎞️ Slides &nbsp;·&nbsp; 🗂️ Open in a tab &nbsp;·&nbsp; 🔗 Shape links &nbsp;·&nbsp; 🔎 Magnifier &nbsp;·&nbsp; ⤢ Fullscreen &nbsp;·&nbsp; 📦 Third-party libs &nbsp;·&nbsp; 🖍️ Search highlight &nbsp;·&nbsp; 🌙 Dark mode</b>
-</p>
-
-<p>
-  <a href="https://github.com/SdKay/obsidian-rich-view/releases/latest">
-    <img src="https://img.shields.io/github/v/release/SdKay/obsidian-rich-view?style=flat-square&color=7c3aed" alt="Latest release" />
-  </a>
-  <a href="https://github.com/SdKay/obsidian-rich-view/releases">
-    <img src="https://img.shields.io/github/downloads/SdKay/obsidian-rich-view/total?style=flat-square&color=brightgreen" alt="Total downloads" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/SdKay/obsidian-rich-view?style=flat-square" alt="License" />
-  </a>
-  <a href="https://obsidian.md/plugins?id=rich-view">
-    <img src="https://img.shields.io/badge/Obsidian-Community_Plugin-7c3aed?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian community plugin" />
-  </a>
-</p>
 
 <p>
   <a href="#features">Features</a> ·
@@ -30,6 +20,7 @@
   <a href="#settings">Settings</a> ·
   <a href="#installation">Install</a> ·
   <a href="README_CN.md">中文</a>
+  · <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p>
@@ -66,6 +57,8 @@ Show draw.io, Visio and PowerPoint files right inside your notes. Zoom, pan, fli
 ![overview](docs/overview.gif) -->
 
 ---
+
+This public fork of [Rich View](https://github.com/SdKay/obsidian-rich-view) is distributed under the [MIT license](LICENSE).
 
 ## Features
 
@@ -260,6 +253,7 @@ Follows Obsidian's theme. Nothing to set up.
 
 | Setting | What it does |
 |---------|-------------|
+| **Interface language** | Follow Obsidian, use Simplified Chinese, or use English. |
 | **Zoom modifier key** | Zoom with plain scroll or Ctrl+scroll. |
 | **Click behavior** | Plain click or Ctrl+click follows a shape link. |
 | **File tabs** | Per format: open files in a Rich View tab. Reload the plugin to apply. |
@@ -270,9 +264,9 @@ Follows Obsidian's theme. Nothing to set up.
 
 ## Installation
 
-**Community plugins (recommended):** Settings → Community plugins → Browse → search **Rich View** → Install → Enable.
+Follow the [build and installation guide](docs/wiki/Installation.md) to install this fork. Keep the built `main.js`, `manifest.json` and `styles.css` together.
 
-**Manual:** download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/SdKay/obsidian-rich-view/releases/latest) into `<vault>/.obsidian/plugins/rich-view/`.
+The Obsidian community catalog offers the [upstream Rich View](https://community.obsidian.md/plugins/rich-view).
 
 Needs Obsidian 1.8.7 or newer.
 
@@ -309,10 +303,10 @@ A [skill](skills/obsidian-rich-view/SKILL.md) for AI coding agents (Claude Code,
 
 ```bash
 # pick your agents interactively
-npx skills add SdKay/obsidian-rich-view
+npx skills add ncepuee/obsidian-rich-view
 
 # or for all your projects (-g), into one agent
-npx skills add SdKay/obsidian-rich-view -g -a claude-code
+npx skills add ncepuee/obsidian-rich-view -g -a claude-code
 
 # later, to pick up newer versions
 npx skills update
@@ -326,7 +320,7 @@ Then ask your agent: *"Embed system.drawio in this note, page Overview"*.
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=SdKay/obsidian-rich-view&type=Date)](https://star-history.com/#SdKay/obsidian-rich-view&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=ncepuee/obsidian-rich-view&type=Date)](https://star-history.com/#ncepuee/obsidian-rich-view&Date)
 
 ---
 
@@ -336,7 +330,7 @@ Then ask your agent: *"Embed system.drawio in this note, page Overview"*.
 
 ---
 
-## Support the Project
+## Support upstream
 
 Rich View is free and open source. If it saves you time, a donation helps keep it going.
 
@@ -355,4 +349,4 @@ Thanks! 🙏
 
 ## Feedback
 
-Bugs and ideas: [GitHub Issues](https://github.com/SdKay/obsidian-rich-view/issues)
+Bugs and ideas: [GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)

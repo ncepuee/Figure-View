@@ -34,6 +34,14 @@ file=decks/kickoff.pptx|page-index=5|height=520
 ```
 ````
 
+**Use desktop Visio to preview the selected page of a vault drawing on Windows:**
+
+````markdown
+```rich-view
+file=figures/system.vsdx|page-index=1|height=400|render=visio
+```
+````
+
 **A fixed view of a large diagram** (the exact numbers come from the toolbar's *Copy as code block*, not from a guess):
 
 ````markdown
@@ -66,6 +74,8 @@ file=plan.vsdx|page=Page-2
 | `file=deck.pptx\|page=Intro` | `page=` is ignored for a deck: use `page-index=` |
 | `file=a.drawio\|pageindex=2` | Unknown key, ignored: the key is `page-index` |
 | `file=a.drawio\|page-index=0` | Ignored: positions start at 1 |
+| `file=a.drawio\|render=visio` | Native Visio preview applies only to `.vsdx` files |
+| `file=figures/system.vsdx\|language=zh` | Interface language is set under **Settings → Rich View → Interface language** |
 | `file=a.drawio\|zoom=80%` | The value is read as `80`; the `%` is harmless |
 | `a.drawio\|zoom=80` | No `file=` key: shows a "no file" card with a button to choose one |
 | `file=a.drawio` and `zoom=80` on two lines | Read as one block, but the plugin rewrites the block as a single line the next time the user pins a view. Write one line. |
