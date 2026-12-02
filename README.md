@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://openai.com/codex/"><img alt="Codex code support" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
-  <a href="https://openai.com/"><img alt="GPT-6 agent used for 1.3.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.3.0-412991"></a>
+  <a href="https://openai.com/"><img alt="GPT-6 agent used for 1.4.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.4.0-412991"></a>
   <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
   <a href="https://github.com/ncepuee/figure-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/figure-view?logo=github"></a>
 </p>
@@ -251,7 +251,7 @@ Follows Obsidian's theme. Nothing to set up.
 
 ## Installation
 
-Figure View 1.4.0 requires desktop Obsidian 1.8.7 or newer. Install `main.js`, `manifest.json`, and `styles.css` from the same 1.4.0 release or source build into `.obsidian/plugins/figure-view/`. See the [installation and migration guide](docs/wiki/Installation.md).
+Figure View 1.4.0 requires desktop Obsidian 1.8.7 or newer. Install `main.js`, `manifest.json`, and `styles.css` from [the 1.4.0 release](https://github.com/ncepuee/Figure-View/releases/tag/1.4.0) or a matching source build into `.obsidian/plugins/figure-view/`. See the [installation and migration guide](docs/wiki/Installation.md).
 
 The public [1.3.0 release](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) uses `rich-view` as its plugin ID and belongs in `.obsidian/plugins/rich-view/`. If you use the [upstream Rich View](https://community.obsidian.md/plugins/rich-view) or fork 1.3.0, disable it before enabling Figure View 1.4.0 in the same vault.
 
