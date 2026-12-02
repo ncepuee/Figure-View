@@ -1,6 +1,6 @@
-# Contributing to the Rich View fork
+# Contributing to Figure View
 
-Use [the fork](https://github.com/ncepuee/obsidian-rich-view) for changes to its Windows native Visio preview and language options. Report issues specific to the original plugin to [upstream](https://github.com/SdKay/obsidian-rich-view).
+Use [the fork](https://github.com/ncepuee/figure-view) for changes to its Windows native Visio preview and language options. Report issues specific to the original plugin to [upstream](https://github.com/SdKay/obsidian-rich-view).
 
 ## Development and review
 
@@ -18,4 +18,4 @@ The [release checklist](RELEASE-CHECKLIST.md) covers publishing. Changes to the 
 
 Maintain the [Wiki sources](docs/wiki/Home.md) in `docs/wiki/` and review changes through a pull request. Sync approved pages to the separate GitHub Wiki Git repository after updating its default branch with `git pull --ff-only`. In the hosted copies, use page names such as `Installation` in internal links. Keep `.md` links in this repository so the same pages are browsable from the source tree.
 
-Before syncing, verify internal links, the current release, and the MIT license link. Keep examples vault-relative and exclude private paths, documents, and credentials. Check the public [GitHub Wiki](https://github.com/ncepuee/obsidian-rich-view/wiki) after the push.
+Before syncing, verify internal links, the current release, and the MIT license link. Keep examples vault-relative and exclude private paths, documents, and credentials. Check the public [GitHub Wiki](https://github.com/ncepuee/figure-view/wiki) after the push.

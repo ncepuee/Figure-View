@@ -12,6 +12,6 @@
 
 ### Project / 项目
 
-- [Source / 源码](https://github.com/ncepuee/obsidian-rich-view)
-- [Releases / 发布](https://github.com/ncepuee/obsidian-rich-view/releases)
-- [Issues / 问题反馈](https://github.com/ncepuee/obsidian-rich-view/issues)
+- [Source / 源码](https://github.com/ncepuee/figure-view)
+- [Releases / 发布](https://github.com/ncepuee/figure-view/releases)
+- [Issues / 问题反馈](https://github.com/ncepuee/figure-view/issues)

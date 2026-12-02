@@ -6,7 +6,7 @@ Confirm that the file is inside the current vault. Check the spelling and extens
 
 ## The preview says Visio fallback / 显示 Visio 兼容预览
 
-1. Check the versions in **Settings → Community plugins**. Use the fork's [1.3.0 release](https://github.com/ncepuee/obsidian-rich-view/releases/tag/1.3.0) or a later release that includes the feature.
+1. Check the versions in **Settings → Community plugins**. Use the fork's [1.3.0 release](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) or a later release that includes the feature.
 2. When previewing in a note, confirm that the block includes `render=visio`. For direct opening, confirm that Rich View handles `.vsdx` in **File tabs**.
 3. Confirm that this is desktop Obsidian on Windows and that the same file opens in desktop Microsoft Visio.
 4. If the issue persists, inspect Obsidian's developer console for **Rich View native Visio preview unavailable**. Remove personal paths and drawing content before sharing logs.
@@ -27,4 +27,4 @@ Install the missing draw.io libraries from the notice or under **Settings → Ri
 
 ## Report a problem / 提交问题
 
-Include the fork release or revision, operating system, Obsidian version, relevant format, and steps to reproduce. For Visio, include the preview status and, if possible, a small synthetic drawing. Remove confidential file contents, local machine paths, and credentials from attachments. [New issue](https://github.com/ncepuee/obsidian-rich-view/issues/new/choose) · [Security reports](https://github.com/ncepuee/obsidian-rich-view/blob/main/SECURITY.md)
+Include the fork release or revision, operating system, Obsidian version, relevant format, and steps to reproduce. For Visio, include the preview status and, if possible, a small synthetic drawing. Remove confidential file contents, local machine paths, and credentials from attachments. [New issue](https://github.com/ncepuee/figure-view/issues/new/choose) · [Security reports](https://github.com/ncepuee/figure-view/blob/main/SECURITY.md)

@@ -3,7 +3,7 @@ description: Report reproducible behavior in this Rich View fork
 body:
   - type: markdown
     attributes:
-      value: Check the [Rich View Wiki](https://github.com/ncepuee/obsidian-rich-view/wiki) for installation and preview troubleshooting.
+      value: Check the [Figure View Wiki](https://github.com/ncepuee/figure-view/wiki) for installation and preview troubleshooting.
   - type: input
     id: environment
     attributes:
