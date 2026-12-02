@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://openai.com/codex/"><img alt="Codex 代码支持" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
-  <a href="https://openai.com/"><img alt="GPT-6 Agent 参与 1.3.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.3.0-412991"></a>
+  <a href="https://openai.com/"><img alt="GPT-6 Agent 参与 1.4.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.4.0-412991"></a>
   <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location（创建地点）" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
   <a href="https://github.com/ncepuee/figure-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/figure-view?logo=github"></a>
 </p>
@@ -251,7 +251,7 @@ Figure View 通过 Windows PowerShell 在后台调用 Visio，将图纸副本和
 
 ## 安装
 
-Figure View 1.4.0 需要桌面版 Obsidian 1.8.7 或更高版本。将同一 1.4.0 发布包或源码构建中的 `main.js`、`manifest.json` 和 `styles.css` 放入 `.obsidian/plugins/figure-view/`。具体步骤见[安装与迁移指南](docs/wiki/Installation.md)。
+Figure View 1.4.0 需要桌面版 Obsidian 1.8.7 或更高版本。从 [1.4.0 发布页](https://github.com/ncepuee/Figure-View/releases/tag/1.4.0)下载 `main.js`、`manifest.json` 和 `styles.css`，一起放入 `.obsidian/plugins/figure-view/`，也可以使用相同版本的源码构建。具体步骤见[安装与迁移指南](docs/wiki/Installation.md)。
 
 已发布的 [1.3.0](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) 使用插件 ID `rich-view`，安装目录为 `.obsidian/plugins/rich-view/`。如果同一库已启用 [Rich View 上游版本](https://community.obsidian.md/plugins/rich-view)或分支的 1.3.0，先停用旧插件，再启用 Figure View 1.4.0。
 

@@ -15,6 +15,6 @@ Windows 用户如已安装桌面版 Microsoft Visio，可在 Obsidian 文件列�
 
 ## Project links / 项目链接
 
-- [Legacy release 1.3.0 / 旧版](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) · [All releases](https://github.com/ncepuee/figure-view/releases) · [Changelog](https://github.com/ncepuee/figure-view/blob/main/CHANGELOG.md)
+- [Figure View 1.4.0](https://github.com/ncepuee/Figure-View/releases/tag/1.4.0) · [Legacy release 1.3.0 / 旧版](https://github.com/ncepuee/Figure-View/releases/tag/1.3.0) · [Changelog](https://github.com/ncepuee/Figure-View/blob/main/CHANGELOG.md)
 - [English README](https://github.com/ncepuee/figure-view/blob/main/README.md) · [中文 README](https://github.com/ncepuee/figure-view/blob/main/README_CN.md)
 - [Issues](https://github.com/ncepuee/figure-view/issues) · [Contributing](https://github.com/ncepuee/figure-view/blob/main/CONTRIBUTING.md) · [Upstream](https://github.com/SdKay/obsidian-rich-view)

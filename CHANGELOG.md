@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.4.0] — Unreleased
+## [1.4.0] — 2026-12-02
 
 - Figure View appears as a separate desktop plugin under the ID `figure-view`. Existing `rich-view` code blocks continue to work.
 - The installation guide explains how to move settings and downloaded shape libraries from the old plugin folder.
