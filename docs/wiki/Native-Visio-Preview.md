@@ -1,14 +1,14 @@
-# Native Visio preview on Windows
+# Native Visio preview / Visio 原生预览
 
-Native preview displays desktop Microsoft Visio's PNG export in a file tab or a note. This preserves Visio's appearance when line styles, node symbols, or text formatting differ in the built-in renderer.
+Native preview displays a selected drawing page as a PNG rendered by desktop Microsoft Visio. Use it when the drawing’s line styles, nodes, or text formatting matter.
 
-## Open a Visio file directly
+## Open a file directly
 
-In Obsidian desktop on Windows, click a `.vsdx` in the vault's file explorer. With desktop Visio installed and the `.vsdx` file tab enabled in Rich View, it opens with native preview. Results opened from Rich Search use the built-in renderer for shape highlighting.
+In Obsidian desktop on Windows, enable `.vsdx` under **Settings → Rich View → File tabs**. Click the file in the vault's file explorer. Rich View attempts native rendering when Microsoft Visio is available. A result opened from Rich Search uses the built-in renderer for shape highlighting.
 
-## Enable it for a note block
+## Use native rendering in a note
 
-Use Obsidian desktop on Windows with Microsoft Visio installed and activated. Place the `.vsdx` file inside your vault, then add `render=visio`:
+With desktop Microsoft Visio installed, add `render=visio` to the block. Set the displayed page with `page=` and its exact name, or with `page-index=` and its one-based position.
 
 ~~~markdown
 ```rich-view
@@ -16,14 +16,17 @@ file=diagrams/system.vsdx|page=Overview|height=450|render=visio
 ```
 ~~~
 
-Choose a page by exact name with `page=` or by one-based position with `page-index=`. The status below the image reads **Visio native** or **Visio 原生预览** when native export was used.
+The status bar reads **Visio native** or **Visio 原生预览** when the export succeeds. **Visio fallback** or **Visio 兼容预览** indicates that the viewer switched to the built-in renderer.
 
-## Rendering and editing
+## What the preview supports
 
-Rich View starts a background Visio instance and opens a temporary copy read-only, with macros and events disabled. It exports the selected page at 300 DPI. The resulting preview is cached in memory by file contents and page ID. The source drawing remains in the vault and can be opened with the toolbar's external editor action.
+You can zoom, pan, change pages, and open the source in its default application via the toolbar. Use Visio or another compatible editor to modify the source. Changes to the vault file can refresh the preview. Changes to another copy outside the vault need to be copied into the vault first.
 
-The PNG retains Visio's exported page appearance. The preview supports zoom, pan, and page selection. Shape-level hit testing and highlighting use the built-in renderer. If Visio is unavailable or export fails, the viewer uses its built-in renderer and shows the fallback status.
+For publishing outside Obsidian, export the drawing as SVG or PNG and insert it as a normal image. [Microsoft's Visio export documentation](https://learn.microsoft.com/en-us/office/vba/api/visio.page.export)
 
-For publishing outside Obsidian, export the figure from Visio and use the resulting SVG or PNG as a normal Markdown image.
+## 中文操作要点
 
-See [Troubleshooting](Troubleshooting.md) if the native status does not appear. [Microsoft Visio export documentation](https://learn.microsoft.com/en-us/office/vba/api/visio.page.export)
+Windows 桌面端安装 Microsoft Visio 后，直接点击仓库文件列表中的 `.vsdx` 可尝试原生预览。笔记中需显式添加 `render=visio`。状态栏显示「Visio 原生预览」表示由 Visio 完成渲染，显示「Visio 兼容预览」表示已使用内置渲染器。需要改图时，从预览工具栏调用系统默认程序打开源文件。
+
+- [Rendering architecture](Architecture-Overview.md)
+- [Troubleshooting / 故障排查](Troubleshooting.md)

@@ -33,7 +33,7 @@
   <a href="#操作方式">操作方式</a> ·
   <a href="#设置项">设置项</a> ·
   <a href="#安装">安装</a> ·
-  <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">更新日志</a>
+  <a href="https://github.com/ncepuee/obsidian-rich-view/wiki">Wiki</a> · <a href="CHANGELOG.md">更新日志</a>
 </p>
 
 <table>

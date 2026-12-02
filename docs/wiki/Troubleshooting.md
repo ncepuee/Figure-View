@@ -1,25 +1,30 @@
-# Troubleshooting
+# Troubleshooting / 故障排查
 
-## The block says the file was not found
+## The block cannot find the file / 代码块找不到文件
 
-Check that the file is inside the current vault, and use a vault-relative path with forward slashes. Include the extension `.drawio`, `.vsdx`, or `.pptx`. Compare the exact spelling with the file's name in Obsidian.
+Confirm that the file is inside the current vault. Check the spelling and extension and use forward slashes in the vault-relative path. See the [embed example](Installation.md#embed-a-file-in-a-note).
 
-## The preview shows Visio fallback
+## The preview says Visio fallback / 显示 Visio 兼容预览
 
-Check that the installed files are from the fork and that Obsidian has reloaded the plugin. For a note preview, add `render=visio` to the block. For direct opening, enable the Visio file tab in Rich View and open the `.vsdx` from the file explorer. Native export requires Windows, desktop Obsidian, and a working desktop Microsoft Visio installation. Open the same drawing in Visio to confirm it loads. If the fallback persists, inspect the developer console for the **Rich View native Visio preview unavailable** message.
+1. Check the versions in **Settings → Community plugins**. Use the fork's [1.3.0 release](https://github.com/ncepuee/obsidian-rich-view/releases/tag/1.3.0) or a later release that includes the feature.
+2. When previewing in a note, confirm that the block includes `render=visio`. For direct opening, confirm that Rich View handles `.vsdx` in **File tabs**.
+3. Confirm that this is desktop Obsidian on Windows and that the same file opens in desktop Microsoft Visio.
+4. If the issue persists, inspect Obsidian's developer console for **Rich View native Visio preview unavailable**. Remove personal paths and drawing content before sharing logs.
 
-## The preview shows an older drawing
+笔记中的原生预览需要 `render=visio`。直接打开文件时，检查 Rich View 的 Visio 文件标签页开关。两种入口均需要 Windows 桌面版 Obsidian 和可用的 Microsoft Visio。
 
-Check which copy the note references. If the drawing was edited outside the vault, copy the updated file to the linked vault location. If the vault copy was updated but the note has not refreshed, reopen the note or reload Obsidian.
+## The preview shows an older drawing / 预览未更新
 
-## File tabs conflict with another plugin
+Check which copy the note refers to. If you edit a separate file outside the vault, copy the updated file into the linked vault location. If the vault file changed and the view has not refreshed, reopen the file or reload Obsidian.
 
-In **Settings → Rich View → File tabs**, turn off Rich View's file-tab registration for the format handled by the other plugin. Reload Rich View after changing this setting.
+## Another plugin opens the file / 文件被其他插件打开
 
-## The viewer asks to download shape libraries
+Under **Settings → Rich View → File tabs**, choose the formats Rich View should handle, then reload the plugin. If another plugin also registers the same extension, configure that plugin before reopening the file.
 
-Install the libraries used by the draw.io diagram from the banner or in **Settings → Rich View → Shape libraries**. These libraries are used for draw.io shapes. Visio native rendering uses the installed Microsoft Visio application.
+## The viewer asks for shape libraries / 提示下载图形库
 
-## Report a problem
+Install the missing draw.io libraries from the notice or under **Settings → Rich View → Shape libraries**. Native Visio rendering uses the installed Microsoft Visio application.
 
-Include the fork revision or release, operating system, Obsidian version, file type, and steps to reproduce. For a Visio rendering issue, include the displayed preview status and a minimal drawing you can share. Remove personal file paths and private file content from screenshots and logs. [Fork repository](https://github.com/ncepuee/obsidian-rich-view)
+## Report a problem / 提交问题
+
+Include the fork release or revision, operating system, Obsidian version, relevant format, and steps to reproduce. For Visio, include the preview status and, if possible, a small synthetic drawing. Remove confidential file contents, local machine paths, and credentials from attachments. [New issue](https://github.com/ncepuee/obsidian-rich-view/issues/new/choose) · [Security reports](https://github.com/ncepuee/obsidian-rich-view/blob/main/SECURITY.md)

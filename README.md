@@ -33,7 +33,7 @@
   <a href="#controls">Controls</a> ·
   <a href="#settings">Settings</a> ·
   <a href="#installation">Install</a> ·
-  <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/ncepuee/obsidian-rich-view/wiki">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <table>
