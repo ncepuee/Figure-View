@@ -6,6 +6,7 @@ import { parseVisioFile, type VisioPage } from './visioParser';
 import { GraphRenderer } from './graphRenderer';
 import { VisioRenderer } from './visioRenderer';
 import { nativeVisioPreview, type NativeVisioPreview } from './nativeVisioPreview';
+import { t, onUiLanguageChange } from './i18n';
 import type { DrawingRenderer, BoundingBox } from './drawingRenderer';
 import type { RichViewSettings } from './settings';
 import { patchCellLink } from './cellLink';
@@ -35,7 +36,7 @@ export class DrawingViewer extends RichViewer {
 	private visioBytes: Uint8Array | null = null;
 	private currentPage = 0;
 	private renderRequest = 0;
-	private visioStatus = '';
+	private visioStatus: 'nativeVisioLoading' | 'nativeVisio' | 'fallbackVisio' | null = null;
 	private currentBbox: BoundingBox = { x: 0, y: 0, width: 400, height: 300 };
 	/** The viewport the drawing was last fitted to: what a drag-time preview is measured against. */
 	private committedFit: { size: { width: number; height: number } } | null = null;
@@ -67,6 +68,7 @@ export class DrawingViewer extends RichViewer {
 		private readonly stencilsDir: string,
 	) {
 		super(ctx);
+		this.register(onUiLanguageChange(() => this.updateStatus()));
 	}
 
 	/**
@@ -118,14 +120,14 @@ export class DrawingViewer extends RichViewer {
 			const visio = parseVisioFile(content as ArrayBuffer);
 			this.pages = visio.pages;
 			if (this.pages.length === 0) {
-				this.showError(visio.error ?? 'No pages found.');
+				this.showError(visio.error ?? t('noVisioPages'));
 				return;
 			}
 		} else {
 			const diagram = parseDrawioCached(content as string);
 			this.pages = diagram.pages;
 			if (this.pages.length === 0) {
-				this.showError(diagram.error ?? 'No diagrams found.');
+				this.showError(diagram.error ?? t('noDrawioPages'));
 				return;
 			}
 		}
@@ -258,7 +260,7 @@ export class DrawingViewer extends RichViewer {
 		const page = this.pages[this.currentPage];
 		if (!page) return;
 		const request = ++this.renderRequest;
-		this.visioStatus = '';
+		this.visioStatus = null;
 
 		// Create renderer + controller once (into panEl); reuse for page switches.
 		if (!this.renderer) {
@@ -283,7 +285,8 @@ export class DrawingViewer extends RichViewer {
 			const renderer = this.renderer;
 			let preview: NativeVisioPreview | undefined;
 			if (this.options.nativeVisio && this.visioBytes && renderer instanceof VisioRenderer) {
-				this.frame?.setStatus('Visio: loading native preview…');
+				this.visioStatus = 'nativeVisioLoading';
+				this.updateStatus();
 				try {
 					preview = await nativeVisioPreview(this.visioBytes, (page as VisioPage).id);
 				} catch (error) {
@@ -292,7 +295,7 @@ export class DrawingViewer extends RichViewer {
 					}
 				}
 				if (this.unloaded || this.renderRequest !== request || renderer !== this.renderer) return;
-				this.visioStatus = preview ? 'Visio native · ' : 'Visio fallback · ';
+				this.visioStatus = preview ? 'nativeVisio' : 'fallbackVisio';
 			}
 			bbox = preview && renderer instanceof VisioRenderer
 				? renderer.loadNative(preview)
@@ -531,9 +534,14 @@ export class DrawingViewer extends RichViewer {
 
 	private updateStatus(): void {
 		if (!this.frame || !this.renderer) return;
+		if (this.visioStatus === 'nativeVisioLoading') {
+			this.frame.setStatus(t(this.visioStatus));
+			return;
+		}
 		const pct = Math.round(this.currentScale() * 100);
 		const off = this.currentDisplayOffset();
-		this.frame.setStatus(`${this.visioStatus}${pct}% (${Math.round(off.x)}, ${Math.round(off.y)})`);
+		const prefix = this.visioStatus ? `${t(this.visioStatus)} · ` : '';
+		this.frame.setStatus(`${prefix}${pct}% (${Math.round(off.x)}, ${Math.round(off.y)})`);
 	}
 
 	/** Effective scale including the uncommitted visual zoom. */
