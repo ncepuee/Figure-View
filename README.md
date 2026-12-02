@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://openai.com/codex/"><img alt="Codex code support" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
   <a href="https://openai.com/"><img alt="GPT-6 agent" src="https://img.shields.io/badge/GPT--6-Agent-412991"></a>
+  <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
   <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
 </p>
 
