@@ -4,7 +4,7 @@ Native preview displays a selected drawing page as a PNG rendered by desktop Mic
 
 ## Open a file directly
 
-In Obsidian desktop on Windows, enable `.vsdx` under **Settings → Rich View → File tabs**. Click the file in the vault's file explorer. Rich View attempts native rendering when Microsoft Visio is available. A result opened from Rich Search uses the built-in renderer for shape highlighting.
+In Obsidian desktop on Windows, enable `.vsdx` under **Settings → Figure View → File tabs**. Click the file in the vault's file explorer. Native rendering requires Windows PowerShell and desktop Microsoft Visio. Figure View writes the drawing copy and PNG in the Windows temporary directory for local export and attempts to remove them afterwards.
 
 ## Use native rendering in a note
 
@@ -26,7 +26,7 @@ For publishing outside Obsidian, export the drawing as SVG or PNG and insert it 
 
 ## 中文操作要点
 
-Windows 桌面端安装 Microsoft Visio 后，直接点击仓库文件列表中的 `.vsdx` 可尝试原生预览。笔记中需显式添加 `render=visio`。状态栏显示「Visio 原生预览」表示由 Visio 完成渲染，显示「Visio 兼容预览」表示已使用内置渲染器。需要改图时，从预览工具栏调用系统默认程序打开源文件。
+在可运行 Windows PowerShell 且已安装桌面版 Microsoft Visio 的 Windows 电脑上，直接点击库内文件列表中的 `.vsdx` 可尝试原生预览。导出在本机进行，图纸副本和 PNG 存于系统临时目录，导出结束后插件会尝试清理。笔记中需显式添加 `render=visio`。状态栏显示「Visio 原生预览」表示由 Visio 完成渲染，显示「Visio 兼容预览」表示已使用内置渲染器。需要改图时，从预览工具栏调用系统默认程序打开源文件。
 
 - [Rendering architecture](Architecture-Overview.md)
 - [Troubleshooting / 故障排查](Troubleshooting.md)

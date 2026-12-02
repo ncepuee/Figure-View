@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.0] — Unreleased
+
+- Figure View appears as a separate desktop plugin under the ID `figure-view`. Existing `rich-view` code blocks continue to work.
+- The installation guide explains how to move settings and downloaded shape libraries from the old plugin folder.
+- The currently released Rich Search integration discovers the old plugin ID. Searching attachments through Figure View requires Rich Search support for `figure-view`.
+
 ## [1.3.0] — 2026-12-02
 
 ### Added

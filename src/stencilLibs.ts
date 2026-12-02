@@ -1,4 +1,5 @@
 import { App, Component } from 'obsidian';
+import { id as pluginId } from '../manifest.json';
 import { addActionButton } from './statusCard';
 import { t } from './i18n';
 import { describeDownloadFailure } from './downloadFailure';
@@ -119,7 +120,7 @@ export class StencilLibs extends Component {
 			setting?: { open(): void; openTabById(id: string): void };
 		}).setting;
 		setting?.open();
-		setting?.openTabById('rich-view');
+		setting?.openTabById(pluginId);
 	}
 
 	private async downloadPending(): Promise<void> {
