@@ -23,14 +23,9 @@
   · <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p>
-  <img src="wechat.jpg" alt="WeChat public account" width="120" />
-  <br/><sub>Follow on WeChat for more Obsidian plugins &amp; tools</sub>
-</p>
-
 <table>
   <thead>
-    <tr><th colspan="3">Other plugins I build</th></tr>
+    <tr><th colspan="3">Other plugins by the upstream author</th></tr>
     <tr><th>Plugin</th><th>Description</th><th>Install page</th></tr>
   </thead>
   <tbody>
@@ -330,23 +325,12 @@ Then ask your agent: *"Embed system.drawio in this note, page Overview"*.
 
 ---
 
-## Support upstream
-
-Rich View is free and open source. If it saves you time, a donation helps keep it going.
-
-### 💳 PayPal
-[![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-003087?style=flat-square&logo=paypal&logoColor=white)](https://paypal.me/ssdking)
-
-### 🧧 WeChat Pay / Alipay
-
-| WeChat Pay | Alipay |
-|:---:|:---:|
-| <img src="docs/wechat-donate.jpg" width="120" alt="WeChat Pay donation QR code" /> | <img src="alipay.jpg" width="120" alt="Alipay donation QR code" /> |
-
-Thanks! 🙏
-
----
-
 ## Feedback
 
 Bugs and ideas: [GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)
+
+---
+
+## Upstream attribution
+
+This fork modifies the [original Rich View source code by SdKay](https://github.com/SdKay/obsidian-rich-view).

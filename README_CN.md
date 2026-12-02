@@ -23,14 +23,9 @@
   · <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p>
-  <img src="wechat.jpg" alt="微信公众号" width="120" />
-  <br/><sub>关注微信公众号，获取更多 Obsidian 插件与工具</sub>
-</p>
-
 <table>
   <thead>
-    <tr><th colspan="3">我的其他插件</th></tr>
+    <tr><th colspan="3">上游作者的其他插件</th></tr>
     <tr><th>插件</th><th>简介</th><th>安装页</th></tr>
   </thead>
   <tbody>
@@ -324,23 +319,12 @@ npx skills update
 
 ---
 
-## 支持上游项目
-
-Rich View 免费开源。如果它帮你省了时间，欢迎捐赠，让它继续更新。
-
-### 💳 PayPal
-[![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-003087?style=flat-square&logo=paypal&logoColor=white)](https://paypal.me/ssdking)
-
-### 🧧 微信支付 / 支付宝
-
-| 微信支付 | 支付宝 |
-|:---:|:---:|
-| <img src="docs/wechat-donate.jpg" width="120" alt="微信支付捐赠二维码" /> | <img src="alipay.jpg" width="120" alt="支付宝捐赠二维码" /> |
-
-谢谢！🙏
-
----
-
 ## 反馈
 
 问题和建议：[GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)
+
+---
+
+## 代码来源
+
+本仓库基于 [SdKay 的 Rich View 原仓库代码](https://github.com/SdKay/obsidian-rich-view) 修改。
