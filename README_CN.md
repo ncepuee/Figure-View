@@ -1,10 +1,22 @@
 <h1 align="center">Rich View</h1>
-<p align="center">在 Obsidian 中预览 Visio、draw.io 和 PowerPoint，支持 Windows Visio 原生预览。</p>
 
 <p align="center">
+  <strong>中文</strong> · <a href="README.md">English</a>
+</p>
+
+<p align="center"><strong>在 Obsidian 中预览 Visio、draw.io 和 PowerPoint，支持 Windows 上的 Visio 原生渲染。</strong></p>
+
+<p align="center">
+  <a href="https://openai.com/codex/"><img alt="Codex 代码支持" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
+  <a href="https://openai.com/"><img alt="GPT-6 Agent" src="https://img.shields.io/badge/GPT--6-Agent-412991"></a>
   <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
-  <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="持续集成" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view?color=blue"></a>
+  <a href="#安装"><img alt="Obsidian 1.8.7 或更高版本" src="https://img.shields.io/badge/Obsidian-1.8.7%2B-7C3AED?logo=obsidian&amp;logoColor=white"></a>
+  <a href="#windows-visio-原生预览"><img alt="Windows Visio 原生渲染" src="https://img.shields.io/badge/Native_Visio-Windows-0078D4"></a>
 </p>
 
 <div align="center">
@@ -19,18 +31,12 @@
   <a href="#操作方式">操作方式</a> ·
   <a href="#设置项">设置项</a> ·
   <a href="#安装">安装</a> ·
-  <a href="README.md">English</a>
-  · <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
-</p>
-
-<p>
-  <img src="wechat.jpg" alt="微信公众号" width="120" />
-  <br/><sub>关注微信公众号，获取更多 Obsidian 插件与工具</sub>
+  <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">更新日志</a>
 </p>
 
 <table>
   <thead>
-    <tr><th colspan="3">我的其他插件</th></tr>
+    <tr><th colspan="3">上游作者的其他插件</th></tr>
     <tr><th>插件</th><th>简介</th><th>安装页</th></tr>
   </thead>
   <tbody>
@@ -52,9 +58,11 @@
 
 </div>
 
----
-
 在笔记里直接看 draw.io、Visio 和 PowerPoint 文件。能缩放、平移、翻页、点图形链接。Word、CAD 等格式后面再加。
+
+![Rich View 功能概览](docs/overview.gif)
+
+---
 
 本仓库是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-view) 的公开 fork，采用 [MIT 许可证](LICENSE)。
 
@@ -62,6 +70,8 @@
 
 - **嵌进笔记**：用 `rich-view` 代码块。插入一个空块，点 **导入文件** 就行。
 - **支持 draw.io、Visio、PowerPoint**：`.drawio`、`.vsdx`、`.pptx`。
+- **Visio 原生渲染**：在已安装 Microsoft Visio 的 Windows 上可用。
+- **界面语言**：可跟随 Obsidian，或选择简体中文、英语。
 - **缩放、平移、放大镜**。幻灯片一次一页，始终完整显示。
 - **页面标签**：图表的各页、幻灯片都能切换。
 - **单独标签页打开**：在文件列表里点一下就开，不用写代码块。
@@ -160,7 +170,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
     file=diagrams/system.vsdx|page-index=1|height=400|render=visio
     ```
 
-插件使用 Visio 在本机以 300 DPI 导出所选页面，支持缩放、平移和翻页。若原生导出不可用，则回退到内置预览。
+插件通过只读临时副本在本机调用 Visio，以 300 DPI 导出所选页面。原生预览支持缩放、平移、翻页及打开原文件。图形级点击检测和高亮由内置渲染器提供。未安装桌面版 Visio 或导出失败时，插件自动回退到内置渲染器。
 
 ## 在标签页中打开文件
 
@@ -324,23 +334,12 @@ npx skills update
 
 ---
 
-## 支持上游项目
-
-Rich View 免费开源。如果它帮你省了时间，欢迎捐赠，让它继续更新。
-
-### 💳 PayPal
-[![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-003087?style=flat-square&logo=paypal&logoColor=white)](https://paypal.me/ssdking)
-
-### 🧧 微信支付 / 支付宝
-
-| 微信支付 | 支付宝 |
-|:---:|:---:|
-| <img src="docs/wechat-donate.jpg" width="120" alt="微信支付捐赠二维码" /> | <img src="alipay.jpg" width="120" alt="支付宝捐赠二维码" /> |
-
-谢谢！🙏
-
----
-
 ## 反馈
 
 问题和建议：[GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)
+
+---
+
+## 代码来源
+
+本仓库基于 [SdKay 的 Rich View 原仓库代码](https://github.com/SdKay/obsidian-rich-view) 修改。

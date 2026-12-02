@@ -1,10 +1,22 @@
 <h1 align="center">Rich View</h1>
-<p align="center">Preview Visio, draw.io and PowerPoint in Obsidian, with native Visio rendering on Windows.</p>
 
 <p align="center">
+  <a href="README_CN.md">中文</a> · <strong>English</strong>
+</p>
+
+<p align="center"><strong>Preview Visio, draw.io and PowerPoint in Obsidian, with native Visio rendering on Windows.</strong></p>
+
+<p align="center">
+  <a href="https://openai.com/codex/"><img alt="Codex code support" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
+  <a href="https://openai.com/"><img alt="GPT-6 agent" src="https://img.shields.io/badge/GPT--6-Agent-412991"></a>
   <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view?color=blue"></a>
+  <a href="#installation"><img alt="Obsidian 1.8.7 or newer" src="https://img.shields.io/badge/Obsidian-1.8.7%2B-7C3AED?logo=obsidian&amp;logoColor=white"></a>
+  <a href="#windows-visio-preview-optional"><img alt="Native Visio rendering on Windows" src="https://img.shields.io/badge/Native_Visio-Windows-0078D4"></a>
 </p>
 
 <div align="center">
@@ -19,18 +31,12 @@
   <a href="#controls">Controls</a> ·
   <a href="#settings">Settings</a> ·
   <a href="#installation">Install</a> ·
-  <a href="README_CN.md">中文</a>
-  · <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
-</p>
-
-<p>
-  <img src="wechat.jpg" alt="WeChat public account" width="120" />
-  <br/><sub>Follow on WeChat for more Obsidian plugins &amp; tools</sub>
+  <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <table>
   <thead>
-    <tr><th colspan="3">Other plugins I build</th></tr>
+    <tr><th colspan="3">Other plugins by the upstream author</th></tr>
     <tr><th>Plugin</th><th>Description</th><th>Install page</th></tr>
   </thead>
   <tbody>
@@ -54,7 +60,7 @@
 
 Show draw.io, Visio and PowerPoint files right inside your notes. Zoom, pan, flip through pages, follow shape links. Word, CAD and more are on the list.
 
-![overview](docs/overview.gif) -->
+![Rich View overview](docs/overview.gif)
 
 ---
 
@@ -64,6 +70,8 @@ This public fork of [Rich View](https://github.com/SdKay/obsidian-rich-view) is 
 
 - **Embed in a note** with a `rich-view` code block. Insert an empty one and click **Import file**.
 - **draw.io, Visio, PowerPoint**: `.drawio`, `.vsdx`, `.pptx`.
+- **Native Visio rendering** is available on Windows with Microsoft Visio installed.
+- **Interface language** can follow Obsidian or be set to English or Simplified Chinese.
 - **Zoom, pan, magnifier.** Slides show one at a time and always fit.
 - **Page tabs** for diagram pages and slides.
 - **Open in a tab**: click the file in the explorer, no code block needed.
@@ -330,23 +338,12 @@ Then ask your agent: *"Embed system.drawio in this note, page Overview"*.
 
 ---
 
-## Support upstream
-
-Rich View is free and open source. If it saves you time, a donation helps keep it going.
-
-### 💳 PayPal
-[![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-003087?style=flat-square&logo=paypal&logoColor=white)](https://paypal.me/ssdking)
-
-### 🧧 WeChat Pay / Alipay
-
-| WeChat Pay | Alipay |
-|:---:|:---:|
-| <img src="docs/wechat-donate.jpg" width="120" alt="WeChat Pay donation QR code" /> | <img src="alipay.jpg" width="120" alt="Alipay donation QR code" /> |
-
-Thanks! 🙏
-
----
-
 ## Feedback
 
 Bugs and ideas: [GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)
+
+---
+
+## Upstream attribution
+
+This fork modifies the [original Rich View source code by SdKay](https://github.com/SdKay/obsidian-rich-view).
