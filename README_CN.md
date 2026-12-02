@@ -8,13 +8,14 @@
 
 <p align="center">
   <a href="https://openai.com/codex/"><img alt="Codex 代码支持" src="https://img.shields.io/badge/Codex-Code_Support-orange"></a>
-  <a href="https://openai.com/"><img alt="GPT-6 Agent" src="https://img.shields.io/badge/GPT--6-Agent-412991"></a>
+  <a href="https://openai.com/"><img alt="GPT-6 Agent 参与 1.3.0" src="https://img.shields.io/badge/GPT--6-Agent_used%401.3.0-412991"></a>
   <a href="https://www.hust.edu.cn/"><img alt="HUST Created Location（创建地点）" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fncepuee%2Fe394cf76b255550ed1db93e6a0f69ae1%2Fraw%2FHUSTBadge.json"></a>
   <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="持续集成" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ncepuee/obsidian-rich-view/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/ncepuee/obsidian-rich-view?display_name=tag&amp;logo=github"></a>
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view?color=blue"></a>
   <a href="#安装"><img alt="Obsidian 1.8.7 或更高版本" src="https://img.shields.io/badge/Obsidian-1.8.7%2B-7C3AED?logo=obsidian&amp;logoColor=white"></a>
   <a href="#windows-visio-原生预览"><img alt="Windows Visio 原生渲染" src="https://img.shields.io/badge/Native_Visio-Windows-0078D4"></a>
@@ -165,7 +166,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ### Windows Visio 原生预览
 
-安装桌面版 Microsoft Visio 后，可在库内 VSDX 对应的代码块加上 `render=visio`：
+在安装了桌面版 Microsoft Visio 的 Windows 上，直接打开 `.vsdx` 时，Rich View 会使用 Visio 的 300 DPI PNG 导出。在笔记内使用同一渲染器时，可在代码块加上 `render=visio`：
 
     ```rich-view
     file=diagrams/system.vsdx|page-index=1|height=400|render=visio
@@ -176,6 +177,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 ## 在标签页中打开文件
 
 在文件列表里点 `.drawio`、`.vsdx` 或 `.pptx`，它会在普通标签页里打开，缩放、平移、分页和内嵌时一样。
+在 Windows 上，Visio 文件优先使用原生预览。从 Rich Search 打开的结果使用内置渲染器，以显示图形高亮。
 
 不想用？在 **设置 → Rich View → File tabs** 里关掉对应格式，比如想让别的插件打开 `.drawio`。改完要重载插件才生效。
 
@@ -269,7 +271,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ## 安装
 
-**本 fork** 使用[构建与安装说明](docs/wiki/Installation.md)。构建后把 `main.js`、`manifest.json` 和 `styles.css` 放到插件目录。
+从同一个 [fork 发布版本](https://github.com/ncepuee/obsidian-rich-view/releases/latest)下载 `main.js`、`manifest.json` 和 `styles.css`，按[安装说明](docs/wiki/Installation.md)将三个文件一起放入插件目录。
 
 **社区插件市场** 提供 [Rich View 上游版本](https://community.obsidian.md/plugins/rich-view)。
 

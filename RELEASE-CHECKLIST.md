@@ -2,7 +2,7 @@
 
 ## Before tagging
 
-- [ ] Decide the version and prepare its release notes from the changelog. Record any bundled skill version changes separately.
+- [ ] Decide the version and prepare `docs/releases/<version>.md` from the changelog for the release workflow. Record bundled skill version changes separately.
 - [ ] Update `manifest.json`, `package.json`, `package-lock.json`, and `versions.json` together. `manifest.json` defines the plugin version.
 - [ ] Verify `npm run lockfile:check`, `npm run build`, and `npm test` locally.
 - [ ] Verify manual Obsidian installation, language switching, and a native Visio sample on Windows. Check the fallback when desktop Visio is unavailable.

@@ -35,6 +35,10 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: release-source
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: obsidian-plugin
@@ -53,6 +57,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" --verify-tag --generate-notes \
-            --title "Rich View $RELEASE_TAG" \
+          gh release create "$RELEASE_TAG" --verify-tag --latest \
+            --title "Rich View v$RELEASE_TAG" \
+            --notes-file "release-source/docs/releases/$RELEASE_TAG.md" \
             main.js manifest.json styles.css SHA256SUMS.txt
