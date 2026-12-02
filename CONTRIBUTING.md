@@ -13,3 +13,9 @@ Use [the fork](https://github.com/ncepuee/obsidian-rich-view) for changes to its
 For reports involving confidential files, prepare a small synthetic diagram and a vault-relative example. Keep local plugin state, credentials, and generated files out of commits.
 
 The [release checklist](RELEASE-CHECKLIST.md) covers publishing. Changes to the bundled agent skill belong under [skills/obsidian-rich-view](skills/obsidian-rich-view).
+
+## Wiki maintenance
+
+Maintain the [Wiki sources](docs/wiki/Home.md) in `docs/wiki/` and review changes through a pull request. Sync approved pages to the separate GitHub Wiki Git repository after updating its default branch with `git pull --ff-only`. In the hosted copies, use page names such as `Installation` in internal links. Keep `.md` links in this repository so the same pages are browsable from the source tree.
+
+Before syncing, verify internal links, the current release, and the MIT license link. Keep examples vault-relative and exclude private paths, documents, and credentials. Check the public [GitHub Wiki](https://github.com/ncepuee/obsidian-rich-view/wiki) after the push.

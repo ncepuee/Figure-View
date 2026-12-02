@@ -1,12 +1,17 @@
-### Documentation
+### Get started / 开始使用
 
-- [Home](Home.md)
-- [Install and configure](Installation.md)
-- [Native Visio preview on Windows](Native-Visio-Preview.md)
-- [Troubleshooting](Troubleshooting.md)
+- [Home / 首页](Home.md)
+- [Installation / 安装与设置](Installation.md)
+- [Native Visio / Visio 原生预览](Native-Visio-Preview.md)
 
-### Project links
+### Reference / 参考
 
-- [Fork repository](https://github.com/ncepuee/obsidian-rich-view)
-- [Releases](https://github.com/ncepuee/obsidian-rich-view/releases)
-- [MIT License](https://github.com/ncepuee/obsidian-rich-view/blob/main/LICENSE)
+- [Architecture / 架构](Architecture-Overview.md)
+- [Troubleshooting / 故障排查](Troubleshooting.md)
+- [FAQ / 常见问题](FAQ.md)
+
+### Project / 项目
+
+- [Source / 源码](https://github.com/ncepuee/obsidian-rich-view)
+- [Releases / 发布](https://github.com/ncepuee/obsidian-rich-view/releases)
+- [Issues / 问题反馈](https://github.com/ncepuee/obsidian-rich-view/issues)
