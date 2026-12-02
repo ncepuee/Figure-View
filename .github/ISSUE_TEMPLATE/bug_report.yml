@@ -1,0 +1,40 @@
+name: Bug report
+description: Report reproducible behavior in this Rich View fork
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the plugin and Obsidian versions, operating system, and Microsoft Visio version if applicable.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Affected area
+      options:
+        - Visio (.vsdx)
+        - draw.io (.drawio)
+        - PowerPoint (.pptx)
+        - Settings or language
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: For Visio, include the render mode and the page affected. Share a minimal diagram and a portable block example when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Remove personal file paths, private diagrams, and credentials before sharing.

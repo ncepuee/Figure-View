@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rich-view-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Select npm version
+        run: npm install --global npm@11.16.0
+      - name: Check lockfile registry
+        run: npm run lockfile:check
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Test
+        run: npm test
+      - name: Check version and install files
+        shell: bash
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const assert = require('node:assert/strict');
+          const { statSync } = require('node:fs');
+          const manifest = require('./manifest.json');
+          const pkg = require('./package.json');
+          const lockfile = require('./package-lock.json');
+          const supported = require('./versions.json');
+          assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+          assert.equal(pkg.version, manifest.version);
+          assert.equal(lockfile.version, manifest.version);
+          assert.equal(lockfile.packages[''].version, manifest.version);
+          assert.equal(supported[manifest.version], manifest.minAppVersion);
+          if (process.env.GITHUB_REF_TYPE === 'tag') {
+            assert.equal(process.env.GITHUB_REF_NAME, manifest.version);
+          }
+          for (const path of ['main.js', 'manifest.json', 'styles.css']) {
+            assert.ok(statSync(path).size > 0, path + ' is empty');
+          }
+          NODE
+      - name: Save validated installer
+        if: github.ref_type == 'tag' && runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-plugin
+          path: |
+            main.js
+            manifest.json
+            styles.css
+          if-no-files-found: error

@@ -1,23 +1,13 @@
+<h1 align="center">Rich View</h1>
+<p align="center">在 Obsidian 中预览 Visio、draw.io 和 PowerPoint，支持 Windows Visio 原生预览。</p>
+
+<p align="center">
+  <a href="https://github.com/ncepuee/obsidian-rich-view"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ncepuee/obsidian-rich-view?logo=github"></a>
+  <a href="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ncepuee/obsidian-rich-view/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/github/license/ncepuee/obsidian-rich-view"></a>
+</p>
+
 <div align="center">
-
-<p>
-  <b>🔍 缩放 &nbsp;·&nbsp; 🖱️ 平移 &nbsp;·&nbsp; 📄 多页 &nbsp;·&nbsp; 🎞️ 幻灯片 &nbsp;·&nbsp; 🗂️ 标签页打开 &nbsp;·&nbsp; 🔗 图形链接 &nbsp;·&nbsp; 🔎 放大镜 &nbsp;·&nbsp; ⤢ 全屏 &nbsp;·&nbsp; 📦 三方图形库 &nbsp;·&nbsp; 🖍️ 搜索高亮 &nbsp;·&nbsp; 🌙 深色模式</b>
-</p>
-
-<p>
-  <a href="https://github.com/SdKay/obsidian-rich-view/releases/latest">
-    <img src="https://img.shields.io/github/v/release/SdKay/obsidian-rich-view?style=flat-square&color=7c3aed" alt="最新版本" />
-  </a>
-  <a href="https://github.com/SdKay/obsidian-rich-view/releases">
-    <img src="https://img.shields.io/github/downloads/SdKay/obsidian-rich-view/total?style=flat-square&color=brightgreen" alt="总下载量" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/SdKay/obsidian-rich-view?style=flat-square" alt="许可证" />
-  </a>
-  <a href="https://obsidian.md/plugins?id=rich-view">
-    <img src="https://img.shields.io/badge/Obsidian-社区插件-7c3aed?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 社区插件" />
-  </a>
-</p>
 
 <p>
   <a href="#功能">功能</a> ·
@@ -30,6 +20,7 @@
   <a href="#设置项">设置项</a> ·
   <a href="#安装">安装</a> ·
   <a href="README.md">English</a>
+  · <a href="docs/wiki/Home.md">Wiki</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p>
@@ -64,6 +55,8 @@
 ---
 
 在笔记里直接看 draw.io、Visio 和 PowerPoint 文件。能缩放、平移、翻页、点图形链接。Word、CAD 等格式后面再加。
+
+本仓库是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-view) 的公开 fork，采用 [MIT 许可证](LICENSE)。
 
 ## 功能
 
@@ -159,6 +152,16 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ---
 
+### Windows Visio 原生预览
+
+安装桌面版 Microsoft Visio 后，可在库内 VSDX 对应的代码块加上 `render=visio`：
+
+    ```rich-view
+    file=diagrams/system.vsdx|page-index=1|height=400|render=visio
+    ```
+
+插件使用 Visio 在本机以 300 DPI 导出所选页面，支持缩放、平移和翻页。若原生导出不可用，则回退到内置预览。
+
 ## 在标签页中打开文件
 
 在文件列表里点 `.drawio`、`.vsdx` 或 `.pptx`，它会在普通标签页里打开，缩放、平移、分页和内嵌时一样。
@@ -244,21 +247,20 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 | 设置 | 作用 |
 |------|------|
-| **Zoom modifier key** | 滚轮直接缩放，还是 Ctrl+滚轮缩放。 |
-| **Click behavior** | 直接点击还是 Ctrl+点击来跳转图形链接。 |
-| **File tabs** | 按格式设置是否用 Rich View 标签页打开文件。改完重载插件生效。 |
-| **Custom library folder** | 放你自己图形的仓库文件夹。 |
-| **Shape libraries** | 下载官方库，或从仓库自动检测。 |
-
-设置页目前只有英文。
+| **界面语言** | 跟随 Obsidian、简体中文或 English。 |
+| **缩放快捷键** | 滚轮直接缩放，还是 Ctrl+滚轮缩放。 |
+| **点击行为** | 直接点击还是 Ctrl+点击来跳转图形链接。 |
+| **文件标签页** | 按格式设置是否用 Rich View 标签页打开文件。改完重载插件生效。 |
+| **自定义图形库目录** | 放你自己图形的仓库文件夹。 |
+| **图形库** | 下载官方库，或从仓库自动检测。 |
 
 ---
 
 ## 安装
 
-**社区插件市场（推荐）：** 设置 → 第三方插件 → 浏览 → 搜 **Rich View** → 安装 → 启用。
+**本 fork** 使用[构建与安装说明](docs/wiki/Installation.md)。构建后把 `main.js`、`manifest.json` 和 `styles.css` 放到插件目录。
 
-**手动：** 从[最新发布](https://github.com/SdKay/obsidian-rich-view/releases/latest)下载 `main.js`、`manifest.json`、`styles.css`，放到 `<仓库>/.obsidian/plugins/rich-view/`。
+**社区插件市场** 提供 [Rich View 上游版本](https://community.obsidian.md/plugins/rich-view)。
 
 需要 Obsidian 1.8.7 或更高版本。
 
@@ -295,10 +297,10 @@ npm run build   # 类型检查 + 生产构建
 
 ```bash
 # 交互式选择要装给哪些助手
-npx skills add SdKay/obsidian-rich-view
+npx skills add ncepuee/obsidian-rich-view
 
 # 或者装到全局（-g），指定一个助手
-npx skills add SdKay/obsidian-rich-view -g -a claude-code
+npx skills add ncepuee/obsidian-rich-view -g -a claude-code
 
 # 之后更新到新版本
 npx skills update
@@ -312,7 +314,7 @@ npx skills update
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=SdKay/obsidian-rich-view&type=Date)](https://star-history.com/#SdKay/obsidian-rich-view&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=ncepuee/obsidian-rich-view&type=Date)](https://star-history.com/#ncepuee/obsidian-rich-view&Date)
 
 ---
 
@@ -322,7 +324,7 @@ npx skills update
 
 ---
 
-## 支持项目
+## 支持上游项目
 
 Rich View 免费开源。如果它帮你省了时间，欢迎捐赠，让它继续更新。
 
@@ -341,4 +343,4 @@ Rich View 免费开源。如果它帮你省了时间，欢迎捐赠，让它继�
 
 ## 反馈
 
-问题和建议：[GitHub Issues](https://github.com/SdKay/obsidian-rich-view/issues)
+问题和建议：[GitHub Issues](https://github.com/ncepuee/obsidian-rich-view/issues)

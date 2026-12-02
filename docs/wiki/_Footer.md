@@ -1,0 +1,1 @@
+Rich View Wiki · [Public fork](https://github.com/ncepuee/obsidian-rich-view) · Source licensed under [MIT](https://github.com/ncepuee/obsidian-rich-view/blob/main/LICENSE) · [Upstream project](https://github.com/SdKay/obsidian-rich-view)

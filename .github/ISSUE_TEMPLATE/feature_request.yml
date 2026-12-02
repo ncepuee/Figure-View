@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement for this Rich View fork
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What workflow would this improve?
+      description: Describe what you need to do and what currently gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Preferred behavior
+      description: Include relevant file formats, platforms, and an example if one is available.
+    validations:
+      required: true

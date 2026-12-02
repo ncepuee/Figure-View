@@ -1,104 +1,58 @@
 name: Release
 
-# Trigger on any tag push — tag name should match the version in manifest.json
-# e.g.  git tag 0.0.1 && git push origin 0.0.1
 on:
   push:
-    tags:
-      - '*'
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
 
 permissions:
-  contents: write      # needed to create a GitHub Release
-  id-token: write      # needed to obtain OIDC token for attestation
-  attestations: write  # needed to store the attestation
+  contents: read
 
 jobs:
-  release:
+  verify-tag:
+    if: github.repository == 'ncepuee/obsidian-rich-view'
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # full history + all tags needed for git log between tags
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-
-      # setup-node's bundled npm mishandles optionalDependencies for newer
-      # platform targets (e.g. @esbuild/openharmony-arm64) — it treats a
-      # not-applicable-on-this-OS optional dep as a hard EBADPLATFORM error
-      # instead of skipping it. Fixed in npm >= ~11.1; pin explicitly rather
-      # than relying on whatever setup-node's Node build ships.
-      - name: Update npm
-        run: npm install -g npm@latest
-
-      # npm 12 refuses to fetch a package whose lockfile entry points at a mirror (EALLOWREMOTE), and says so only
-      # as a bare install error. Check first, so a lockfile written on a machine configured for a mirror fails here
-      # with the package named and the fix spelled out.
-      - name: Check lockfile registry
-        run: npm run lockfile:check
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Generate changelog
-        id: changelog
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate tag and release branch
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          PREV=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
-          RANGE="${PREV:+${PREV}..}HEAD"
+          [[ "$RELEASE_TAG" == "$(node -p "require('./manifest.json').version")" ]]
+          git merge-base --is-ancestor HEAD origin/main
 
-          extract() {
-            git log $RANGE --pretty=format:"- %s" | grep -E "^- $1" || true
-          }
+  validate:
+    needs: verify-tag
+    uses: ./.github/workflows/ci.yml
 
-          FEAT=$(extract "feat")
-          FIX=$(extract "fix")
-          PERF=$(extract "perf")
-          REF=$(extract "refactor")
-          DOCS=$(extract "docs")
-          OTHER=$(git log $RANGE --pretty=format:"- %s" \
-            | grep -Ev "^- (feat|fix|perf|refactor|docs|chore|build|ci|Merge)" || true)
-
-          BODY=""
-          [ -n "$FEAT" ]  && BODY+=$'## 🚀 Features\n'"$FEAT"$'\n\n'
-          [ -n "$FIX" ]   && BODY+=$'## 🐛 Bug fixes\n'"$FIX"$'\n\n'
-          [ -n "$PERF" ]  && BODY+=$'## ⚡ Performance\n'"$PERF"$'\n\n'
-          [ -n "$REF" ]   && BODY+=$'## ♻️ Refactor\n'"$REF"$'\n\n'
-          [ -n "$DOCS" ]  && BODY+=$'## 📝 Documentation\n'"$DOCS"$'\n\n'
-          [ -n "$OTHER" ] && BODY+=$'## 🔧 Other changes\n'"$OTHER"$'\n\n'
-
-          if [ -n "$PREV" ]; then
-            REPO="${{ github.repository }}"
-            BODY+="**Full changelog**: https://github.com/${REPO}/compare/${PREV}...${{ github.ref_name }}"
-          fi
-
-          {
-            echo 'body<<EOF'
-            echo "$BODY"
-            echo EOF
-          } >> "$GITHUB_OUTPUT"
-
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: obsidian-plugin
+      - name: Generate checksums
+        run: sha256sum main.js manifest.json styles.css > SHA256SUMS.txt
       - name: Attest release assets
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             main.js
-            styles.css
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          name: ${{ github.ref_name }}
-          body: ${{ steps.changelog.outputs.body }}
-          # Attach the three files required by Obsidian plugin installations.
-          # GitHub automatically adds "Source code (zip)" and "(tar.gz)" to
-          # every release — no extra step needed.
-          files: |
-            main.js
             manifest.json
             styles.css
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" --verify-tag --generate-notes \
+            --title "Rich View $RELEASE_TAG" \
+            main.js manifest.json styles.css SHA256SUMS.txt
