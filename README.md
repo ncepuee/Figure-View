@@ -62,11 +62,11 @@
 
 Show draw.io, Visio and PowerPoint files right inside your notes. Zoom, pan, flip through pages, follow shape links. Word, CAD and more are on the list.
 
-![Rich View overview](docs/overview.gif)
+![Figure View overview](docs/overview.gif)
 
 ---
 
-Figure View is a public fork of [Rich View](https://github.com/SdKay/obsidian-rich-view), distributed under the [MIT license](LICENSE). The installed plugin appears as **Rich View** in Obsidian and uses the `rich-view` code block.
+Figure View is a public fork of [Rich View](https://github.com/SdKay/obsidian-rich-view), distributed under the [MIT license](LICENSE). Version 1.4.0 appears as **Figure View** in Obsidian under the plugin ID `figure-view`. Existing `rich-view` code blocks continue to work.
 
 ## Features
 
@@ -77,11 +77,10 @@ Figure View is a public fork of [Rich View](https://github.com/SdKay/obsidian-ri
 - **Zoom, pan, magnifier.** Slides show one at a time and always fit.
 - **Page tabs** for diagram pages and slides.
 - **Open in a tab**: click the file in the explorer, no code block needed.
-- **Searchable** from Rich Search. Click a result and it jumps to the page or slide and marks the match.
 - **Shape links** on draw.io shapes.
 - **Pin the view** (page, zoom, position) into the code block.
 - **Third-party shape libraries** (AWS, Azure, GCP, Cisco...), downloaded on demand.
-- **Fullscreen**, resizable height, **dark mode**, works on mobile.
+- **Fullscreen**, resizable height, and **dark mode**. Requires desktop Obsidian.
 
 ---
 
@@ -116,13 +115,6 @@ Click a file in the explorer. It opens full size.
 
 > 🎬 *Demo GIF coming soon*
 <!-- ![File tab demo](docs/demo-04-tab.gif) -->
-
-### Search inside diagrams and slides
-
-Search a word in Rich Search, click a result. The file opens at the right page, zooms in, and the match is marked.
-
-> 🎬 *Demo GIF coming soon*
-<!-- ![Search demo](docs/demo-05-search.gif) -->
 
 ### Shape links and libraries
 
@@ -166,49 +158,34 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ### Windows Visio preview (optional)
 
-On Windows with desktop Microsoft Visio installed, Rich View uses Visio's 300 DPI PNG export when you open a `.vsdx` directly. To use the same renderer inside a note, add `render=visio` to the embed:
+On Windows with Windows PowerShell and desktop Microsoft Visio available, Figure View uses Visio's 300 DPI PNG export when you open a `.vsdx` directly. To request the same renderer inside a note, add `render=visio` to the embed.
 
     ```rich-view
     file=diagrams/system.vsdx|page-index=1|height=400|render=visio
     ```
 
-The export is local and runs on a read-only temporary copy. Pan, zoom, page
-selection and opening the original still work. Shape-level hit testing and
-highlighting are available with the built-in renderer. If Windows Visio is
-unavailable or the export fails, the viewer falls back to the built-in renderer.
+Figure View starts Windows PowerShell to run Visio in the background. It writes a drawing copy and the exported PNG to the Windows temporary directory, opens the copy read-only, and attempts to remove both files after export. Figure View does not upload the drawing. The preview supports pan, zoom, page selection, and opening the original. If PowerShell or Visio is unavailable or the export fails, Figure View uses the built-in renderer. macOS and Linux use the built-in renderer.
 
 ## Open a file in its own tab
 
 Click a `.drawio`, `.vsdx` or `.pptx` in the file explorer. It opens in a normal tab with the same zoom, pan and pages as the embedded viewer.
-On Windows, Visio files open with native preview when available. Rich Search opens results with the built-in renderer for shape highlighting.
+On Windows, Visio files open with native preview when available.
 
-Don't want it? Turn a format off under **Settings → Rich View → File tabs**, e.g. if another plugin should open `.drawio`. Reload the plugin to apply.
+Don't want it? Turn a format off under **Settings → Figure View → File tabs**, e.g. if another plugin should open `.drawio`. Reload the plugin to apply.
 
 ---
 
 ## Search with Rich Search
 
-With [Rich Search](https://github.com/SdKay/obsidian-rich-search) installed, text inside your files is searchable like your notes:
-
-| Format | What's searched | A result opens at |
-|---|---|---|
-| draw.io | Every shape's label, all pages | The page, shape marked |
-| Visio | Every shape's text, all pages | The page, shape marked |
-| PowerPoint | Every text box and table cell | The slide, keyword marked |
-
-- While the search panel is open, every match in the open file is marked. The one you clicked is brighter, with an outline. The colour is the one you set in Rich Search.
-- Marks follow the search scope. A file outside the folders or file types you limited the search to is not marked, even if it is open in another tab, and the marks appear or disappear as soon as you change the scope. (Needs a Rich Search version that publishes its scope; with an older one every open file is marked.)
-- If the diagram is too small to read, it zooms in until the text is about as big as your note text.
-- PowerPoint marks the keyword itself when it can measure the text, otherwise the whole text box. draw.io and Visio mark the whole shape.
-- No Rich Search? Files open as usual, just without marks.
+The current [Rich Search](https://github.com/SdKay/obsidian-rich-search) release looks up the `rich-view` plugin ID. Searching inside draw.io, Visio, and PowerPoint files through Figure View 1.4.0 requires Rich Search to add support for `figure-view`.
 
 ---
 
 ## Shape Libraries
 
-If a diagram uses extra libraries (AWS, Azure, GCP, Cisco, IBM...), a banner shows up the first time you open it. Click **Download**: the libraries come from draw.io's official repo and are kept locally for next time.
+If a diagram uses extra libraries (AWS, Azure, GCP, Cisco, IBM), the viewer can offer to download them. When you choose **Download**, Figure View fetches the requested stencil and SVG assets from the official draw.io repository on `raw.githubusercontent.com` and caches them in the vault. Built-in and already cached assets work offline.
 
-**Settings → Rich View → Shape libraries** lets you:
+**Settings → Figure View → Shape libraries** lets you:
 - Browse and download libraries by category
 - **Auto-detect from vault**: find every library your diagrams need
 - Set a **custom folder** for your own shapes
@@ -266,7 +243,7 @@ Follows Obsidian's theme. Nothing to set up.
 | **Interface language** | Follow Obsidian, use Simplified Chinese, or use English. |
 | **Zoom modifier key** | Zoom with plain scroll or Ctrl+scroll. |
 | **Click behavior** | Plain click or Ctrl+click follows a shape link. |
-| **File tabs** | Per format: open files in a Rich View tab. Reload the plugin to apply. |
+| **File tabs** | Per format: open files in a Figure View tab. Reload the plugin to apply. |
 | **Custom library folder** | A vault folder for your own shapes. |
 | **Shape libraries** | Download official libraries, or auto-detect from the vault. |
 
@@ -274,11 +251,9 @@ Follows Obsidian's theme. Nothing to set up.
 
 ## Installation
 
-Download `main.js`, `manifest.json`, and `styles.css` from the same [fork release](https://github.com/ncepuee/figure-view/releases/latest). Follow the [installation guide](docs/wiki/Installation.md) to install them together.
+Figure View 1.4.0 requires desktop Obsidian 1.8.7 or newer. Install `main.js`, `manifest.json`, and `styles.css` from the same 1.4.0 release or source build into `.obsidian/plugins/figure-view/`. See the [installation and migration guide](docs/wiki/Installation.md).
 
-The Obsidian community catalog offers the [upstream Rich View](https://community.obsidian.md/plugins/rich-view).
-
-Needs Obsidian 1.8.7 or newer.
+The public [1.3.0 release](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) uses `rich-view` as its plugin ID and belongs in `.obsidian/plugins/rich-view/`. If you use the [upstream Rich View](https://community.obsidian.md/plugins/rich-view) or fork 1.3.0, disable it before enabling Figure View 1.4.0 in the same vault.
 
 ---
 
@@ -303,7 +278,7 @@ npm run lint
 npm run build   # type-check + production bundle
 ```
 
-Read [CLAUDE.md](CLAUDE.md) first: architecture, how tests are written, how to release.
+See the [viewer architecture](docs/wiki/Architecture-Overview.md), [contribution guide](CONTRIBUTING.md), and [release checklist](RELEASE-CHECKLIST.md).
 
 ---
 

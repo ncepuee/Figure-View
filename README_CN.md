@@ -62,11 +62,11 @@
 
 在笔记里直接看 draw.io、Visio 和 PowerPoint 文件。能缩放、平移、翻页、点图形链接。Word、CAD 等格式后面再加。
 
-![Rich View 功能概览](docs/overview.gif)
+![Figure View 功能概览](docs/overview.gif)
 
 ---
 
-Figure View 是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-view) 的公开 fork，采用 [MIT 许可证](LICENSE)。安装后，插件在 Obsidian 中显示为 **Rich View**，笔记继续使用 `rich-view` 代码块。
+Figure View 是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-view) 的公开 fork，采用 [MIT 许可证](LICENSE)。1.4.0 安装后在 Obsidian 中显示为 **Figure View**，插件 ID 为 `figure-view`。现有的 `rich-view` 代码块可以继续使用。
 
 ## 功能
 
@@ -77,11 +77,10 @@ Figure View 是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-
 - **缩放、平移、放大镜**。幻灯片一次一页，始终完整显示。
 - **页面标签**：图表的各页、幻灯片都能切换。
 - **单独标签页打开**：在文件列表里点一下就开，不用写代码块。
-- **能被 Rich Search 搜到**。点结果就跳到对应的页或幻灯片，并标出命中位置。
 - **图形链接**：给 draw.io 图形挂笔记或网址。
 - **固定视图**：把页、缩放、位置存进代码块。
 - **三方图形库**（AWS、Azure、GCP、Cisco 等）按需下载。
-- **全屏**、可调高度、**深色模式**，手机上也能用。
+- **全屏**、可调高度和**深色模式**。需要桌面版 Obsidian。
 
 ---
 
@@ -116,13 +115,6 @@ Figure View 是 [Rich View 上游项目](https://github.com/SdKay/obsidian-rich-
 
 > 🎬 *演示 GIF 即将推出*
 <!-- ![标签页打开演示](docs/demo-04-tab.gif) -->
-
-### 搜图表和幻灯片里的字
-
-在 Rich Search 里搜个词，点结果。文件会打开到对应页、自动放大，命中位置会被标出来。
-
-> 🎬 *演示 GIF 即将推出*
-<!-- ![搜索演示](docs/demo-05-search.gif) -->
 
 ### 图形链接与图形库
 
@@ -166,46 +158,34 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ### Windows Visio 原生预览
 
-在安装了桌面版 Microsoft Visio 的 Windows 上，直接打开 `.vsdx` 时，Rich View 会使用 Visio 的 300 DPI PNG 导出。在笔记内使用同一渲染器时，可在代码块加上 `render=visio`：
+在可运行 Windows PowerShell 且已安装桌面版 Microsoft Visio 的 Windows 上，直接打开 `.vsdx` 时，Figure View 会使用 Visio 导出 300 DPI 的 PNG。在笔记中使用同一渲染器，可在代码块加上 `render=visio`。
 
     ```rich-view
     file=diagrams/system.vsdx|page-index=1|height=400|render=visio
     ```
 
-插件通过只读临时副本在本机调用 Visio，以 300 DPI 导出所选页面。原生预览支持缩放、平移、翻页及打开原文件。图形级点击检测和高亮由内置渲染器提供。未安装桌面版 Visio 或导出失败时，插件自动回退到内置渲染器。
+Figure View 通过 Windows PowerShell 在后台调用 Visio，将图纸副本和导出的 PNG 写入 Windows 系统临时目录。副本以只读方式打开，导出结束后插件会尝试清理这两个文件。Figure View 不会上传图纸。原生预览支持缩放、平移、翻页及打开原文件。PowerShell 或 Visio 不可用，或导出失败时，插件自动使用内置渲染器。macOS 和 Linux 使用内置渲染器。
 
 ## 在标签页中打开文件
 
 在文件列表里点 `.drawio`、`.vsdx` 或 `.pptx`，它会在普通标签页里打开，缩放、平移、分页和内嵌时一样。
-在 Windows 上，Visio 文件优先使用原生预览。从 Rich Search 打开的结果使用内置渲染器，以显示图形高亮。
+在 Windows 上，Visio 文件优先使用可用的原生预览。
 
-不想用？在 **设置 → Rich View → File tabs** 里关掉对应格式，比如想让别的插件打开 `.drawio`。改完要重载插件才生效。
+不想用？在 **设置 → Figure View → 文件标签页** 里关掉对应格式，比如想让别的插件打开 `.drawio`。改完要重载插件才生效。
 
 ---
 
 ## 配合 Rich Search 搜索
 
-装上 [Rich Search](https://github.com/SdKay/obsidian-rich-search)，文件里的字就能像笔记一样被搜到：
-
-| 格式 | 搜什么 | 点结果后 |
-|---|---|---|
-| draw.io | 所有页上每个图形的标签 | 跳到该页，标出图形 |
-| Visio | 所有页上每个图形的文字 | 跳到该页，标出图形 |
-| PowerPoint | 每个文本框和表格单元格 | 跳到该幻灯片，标出关键词 |
-
-- 搜索面板开着时，打开的文件里所有命中都会标出来。你点的那条更亮、带边框。颜色用的是你在 Rich Search 里设的。
-- 标记跟随搜索范围。不在你限定的文件夹或文件类型里的文件不会被标记，哪怕它开在另一个标签页；改了范围，标记会立刻出现或消失。（需要发布了搜索范围的 Rich Search 版本；旧版本下所有打开的文件都会标记。）
-- 图表太小看不清时，会自动放大到字和笔记正文差不多大。
-- PowerPoint 能量出文字位置时标关键词本身，量不出就标整个文本框。draw.io 和 Visio 标整个图形。
-- 没装 Rich Search 也行，文件照常打开，只是没有标记。
+当前发布的 [Rich Search](https://github.com/SdKay/obsidian-rich-search) 按插件 ID `rich-view` 查找文件内容提供方。要通过 Figure View 1.4.0 搜索 draw.io、Visio 和 PowerPoint 文件内容，需要 Rich Search 增加对 `figure-view` 的支持。
 
 ---
 
 ## 三方图形库
 
-图表用到了额外的图形库（AWS、Azure、GCP、Cisco、IBM 等），第一次打开会弹出一个横幅。点 **Download**，库会从 draw.io 官方仓库下载到本地，以后直接用。
+图表用到 AWS、Azure、GCP、Cisco、IBM 等额外图形库时，查看器会提示下载。选择**下载**后，Figure View 通过 `raw.githubusercontent.com` 从 draw.io 官方仓库获取所需的图形库和 SVG 资源，并缓存到库中。内置资源和已缓存的资源可离线使用。
 
-**设置 → Rich View → Shape libraries** 里可以：
+**设置 → Figure View → 图形库** 里可以：
 - 按类别浏览、下载官方库
 - **Auto-detect from vault**：自动找出你的图表都需要哪些库
 - 设**自定义文件夹**放自己的图形
@@ -263,7 +243,7 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 | **界面语言** | 跟随 Obsidian、简体中文或 English。 |
 | **缩放快捷键** | 滚轮直接缩放，还是 Ctrl+滚轮缩放。 |
 | **点击行为** | 直接点击还是 Ctrl+点击来跳转图形链接。 |
-| **文件标签页** | 按格式设置是否用 Rich View 标签页打开文件。改完重载插件生效。 |
+| **文件标签页** | 按格式设置是否用 Figure View 标签页打开文件。改完重载插件生效。 |
 | **自定义图形库目录** | 放你自己图形的仓库文件夹。 |
 | **图形库** | 下载官方库，或从仓库自动检测。 |
 
@@ -271,11 +251,9 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ## 安装
 
-从同一个 [fork 发布版本](https://github.com/ncepuee/figure-view/releases/latest)下载 `main.js`、`manifest.json` 和 `styles.css`，按[安装说明](docs/wiki/Installation.md)将三个文件一起放入插件目录。
+Figure View 1.4.0 需要桌面版 Obsidian 1.8.7 或更高版本。将同一 1.4.0 发布包或源码构建中的 `main.js`、`manifest.json` 和 `styles.css` 放入 `.obsidian/plugins/figure-view/`。具体步骤见[安装与迁移指南](docs/wiki/Installation.md)。
 
-**社区插件市场** 提供 [Rich View 上游版本](https://community.obsidian.md/plugins/rich-view)。
-
-需要 Obsidian 1.8.7 或更高版本。
+已发布的 [1.3.0](https://github.com/ncepuee/figure-view/releases/tag/1.3.0) 使用插件 ID `rich-view`，安装目录为 `.obsidian/plugins/rich-view/`。如果同一库已启用 [Rich View 上游版本](https://community.obsidian.md/plugins/rich-view)或分支的 1.3.0，先停用旧插件，再启用 Figure View 1.4.0。
 
 ---
 
@@ -300,7 +278,7 @@ npm run lint
 npm run build   # 类型检查 + 生产构建
 ```
 
-先看 [CLAUDE.md](CLAUDE.md)：架构、测试怎么写、怎么发版。
+参阅[查看器架构](docs/wiki/Architecture-Overview.md)、[贡献指南](CONTRIBUTING.md)和[发布清单](RELEASE-CHECKLIST.md)。
 
 ---
 

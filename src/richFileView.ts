@@ -32,7 +32,7 @@ export class RichFileView extends FileView {
 	}
 
 	getDisplayText(): string {
-		return this.file?.basename ?? 'Rich View';
+		return this.file?.basename ?? 'Figure View';
 	}
 
 	getIcon(): string {

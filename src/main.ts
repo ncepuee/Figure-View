@@ -98,7 +98,7 @@ export default class RichViewPlugin extends Plugin {
 	settings: RichViewSettings = structuredClone(DEFAULT_SETTINGS);
 	/** Which file types Obsidian really handed to our tab view; `viewRegistered` and the settings notice read it. */
 	readonly viewRegistry = new ViewRegistry();
-	/** Found by rich-search at `app.plugins.plugins['rich-view'].richSearch`. */
+	/** Search integration for hosts that recognize this plugin's manifest ID. */
 	richSearch: RichSearchProvider = createProvider(ext => this.viewRegistry.isRegistered(ext));
 
 	async onload(): Promise<void> {
