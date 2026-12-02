@@ -161,6 +161,20 @@ file=my-diagram.drawio|page=my_page|height=600|zoom=80|offset=190,34
 
 ---
 
+### Windows Visio preview (optional)
+
+With desktop Microsoft Visio installed, add `render=visio` to a VSDX embed to
+render its selected page using Visio's own 300 DPI PNG export:
+
+    ```rich-view
+    file=diagrams/system.vsdx|page-index=1|height=400|render=visio
+    ```
+
+The export is local and runs on a read-only temporary copy. Pan, zoom, page
+selection and opening the original still work. Shape-level hit testing and
+highlighting are available with the built-in renderer. If Windows Visio is
+unavailable or the export fails, the viewer falls back to the built-in renderer.
+
 ## Open a file in its own tab
 
 Click a `.drawio`, `.vsdx` or `.pptx` in the file explorer. It opens in a normal tab with the same zoom, pan and pages as the embedded viewer.

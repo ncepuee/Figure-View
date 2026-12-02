@@ -30,7 +30,7 @@ function rewriteBlockParams(
 		// sectionInfo.lineStart = opening fence line; lineEnd = closing fence.
 		const sep = content.includes('\r\n') ? '\r\n' : '\n';
 		const lines = content.split(/\r?\n/);
-		const indent = lines[sectionInfo.lineStart]?.match(/^[ \t]*/)?.[0] ?? '';
+		const indent = lines[sectionInfo.lineStart]?.match(/^(?:[ \t]*>[ \t]?)*[ \t]*/)?.[0] ?? '';
 		const before = lines.slice(0, sectionInfo.lineStart + 1);
 		const after  = lines.slice(sectionInfo.lineEnd);
 		return [...before, indent + newParams, ...after].join(sep);
